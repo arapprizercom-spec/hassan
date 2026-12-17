@@ -13,7 +13,7 @@
     name="description"
     content="تصاميم حسن للسوشيال ميديا وتجارب الصور والذكاء الاصطناعي"
   />
-  <link rel="stylesheet" href="style.css?v=7" />
+  <link rel="stylesheet" href="style.css?v=8" />
   <svg style="position: absolute; width: 0; height: 0">
     <symbol id="glasses" viewBox="0 0 64 28">
       <path
@@ -62,7 +62,7 @@
         aria-label="بدّل بين حسن والشخصية"
         aria-pressed="false"
       >
-        <canvas aria-hidden="true"></canvas
+        <span class="living"><canvas aria-hidden="true"></canvas></span
         ><span class="switch">أظهر الشخصية ◐</span>
         <span class="hint"
           >حرّك المؤشر هنا<svg viewBox="0 0 110 75">
@@ -96,11 +96,11 @@
           شلون نخلّي البرودة تنحسّ من صورة؟ تجربة إعلانية بالبرتقالي، من لقطة
           المنتج إلى غلاف المنشور والستوري.
         </p>
-        <a class="pill dark" href="#work/product">شوف الحملة ←</a>
+        <a class="pill dark" href="work.html?project=product">شوف الحملة ←</a>
       </div>
       <a
         class="campaign"
-        href="#work/product"
+        href="work.html?project=product"
         aria-label="افتح حملة دفعة انتعاش"
       >
         <img src="art0.webp" alt="مشروب برتقال وسط رذاذ الماء" /><b>فَشّة</b
@@ -267,7 +267,7 @@
   </main>
   <dialog>
     <button id="close" aria-label="إغلاق">×</button>
-    <article></article>
+
     <form hidden id="brief">
       <h2>احچيلي عن مشروعك</h2>
       <label>رسالتك لحسن، عدّلها قبل النسخ<textarea rows="7"></textarea></label>
@@ -280,8 +280,8 @@
         rel="noopener"
         >افتح إنستغرام والصقها ←</a
       >
-      <button id="return" type="button">ارجع للعمل</button>
     </form>
   </dialog>
-  <script src="app.js?v=7" defer></script>
+  <script src="projects.js" defer></script>
+  <script src="app.js?v=8" defer></script>
 </html>

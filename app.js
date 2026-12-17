@@ -35,9 +35,9 @@ function paint(t) {
   last = t;
   const w = canvas.width;
   if (demo) {
-    const u = (t - demo) / 1550;
-    tx = 0.28 + 0.37 * u;
-    ty = 0.4 + 0.06 * Math.sin(u * Math.PI);
+    const u = Math.min(1, (t - demo) / 2450);
+    tx = 0.18 + 0.55 * (0.5 - 0.5 * Math.cos(u * Math.PI));
+    ty = 0.42 - 0.1 * Math.sin(2 * Math.PI * u);
     if (u >= 1) demo = 0;
   }
   const alpha = reduced.matches ? 1 : 1 - Math.exp(-dt / 60);
@@ -51,13 +51,20 @@ function paint(t) {
       !trail.length ||
       Math.hypot(x - trail.at(-1).x, y - trail.at(-1).y) > 0.009
     )
-      trail.push({ x, y, t });
+      trail.push({
+        x,
+        y,
+        t,
+        radius: demo
+          ? 0.12 + 0.21 * Math.sin((Math.PI * (t - demo)) / 2450)
+          : 0.24,
+      });
     else trail.at(-1).t = t;
   }
   trail = trail.filter((v) => t - v.t < 410);
   if (reduced.matches) trail = trail.slice(-1);
   for (const v of trail) {
-    const r = w * 0.24 * (1 - (t - v.t) / 410);
+    const r = w * v.radius * (1 - (t - v.t) / 410);
     const g = ctx.createRadialGradient(
       w * v.x,
       w * v.y,
@@ -87,9 +94,9 @@ function paint(t) {
     w,
   );
   ctx.globalCompositeOperation = "source-over";
-  if (inside && !pinned) {
+  if ((inside || demo) && !pinned) {
     ctx.beginPath();
-    ctx.arc(x * w, y * w, w * 0.235, 0, 2 * Math.PI);
+    ctx.arc(x * w, y * w, w * (trail.at(-1)?.radius || 0.24), 0, 2 * Math.PI);
     ctx.strokeStyle = "#ffffffad";
     ctx.lineWidth = 2;
     ctx.stroke();
@@ -106,15 +113,53 @@ function paint(t) {
 }
 photo.onload = () => {
   canvas.width = canvas.height = photo.height;
-  if (!inside && !pinned && !reduced.matches) demo = performance.now();
+
   schedule();
 };
+let visible = false,
+  idleTimer;
+function idle(delay = 8200) {
+  clearTimeout(idleTimer);
+  if (!visible || inside || pinned || document.hidden || reduced.matches)
+    return;
+  idleTimer = setTimeout(() => {
+    if (!photo.naturalWidth) {
+      idle(500);
+      return;
+    }
+    demo = performance.now();
+    x = tx = 0.18;
+    y = ty = 0.42;
+    schedule();
+    idle(10800);
+  }, delay);
+}
+function visibility() {
+  if (document.hidden || !visible || reduced.matches) {
+    demo = 0;
+    trail = [];
+    schedule();
+  }
+  idle(750);
+}
+new IntersectionObserver(
+  ([entry]) => {
+    visible = entry.intersectionRatio >= 0.38;
+    visibility();
+  },
+  { threshold: [0.38] },
+).observe(face);
+document.addEventListener("visibilitychange", visibility);
+reduced.addEventListener("change", visibility);
 photo.src = "portrait.webp";
 function follow(e) {
   const rect = face.getBoundingClientRect();
   tx = (e.clientX - rect.left) / rect.width;
   ty = (e.clientY - rect.top) / rect.height;
   demo = 0;
+  clearTimeout(idleTimer);
+  face.style.setProperty("--lean", (tx - 0.5) * 4 + "deg");
+  face.style.setProperty("--lift", (0.5 - ty) * 3 + "deg");
   inside = true;
   schedule();
 }
@@ -131,6 +176,9 @@ face.onpointermove = (e) => {
 };
 function leave() {
   inside = false;
+  face.style.removeProperty("--lean");
+  face.style.removeProperty("--lift");
+  idle();
   down = null;
   if (reduced.matches) trail = [];
   schedule();
@@ -145,6 +193,7 @@ face.onclick = (e) => {
   leave();
   demo = 0;
   pinned = !pinned;
+  idle();
   trail = [];
   face.setAttribute("aria-pressed", pinned);
   hint.textContent = pinned ? "أظهر حسن ◑" : "أظهر الشخصية ◐";
@@ -154,74 +203,6 @@ $("#menu").onclick = () => nav.classList.toggle("open");
 document.addEventListener("click", (e) => {
   if (!e.target.closest("#menu")) nav.classList.remove("open");
 });
-const projects = [
-  [
-    "photo",
-    "كيف تكتب وصف صورة؟",
-    "ذكاء اصطناعي",
-    "شلون توصف الصورة اللي ببالك؟ نبدأ بالموضوع، نحدد زاوية الكاميرا، ونختار الضوء.",
-    1,
-  ],
-  [
-    "product",
-    "دفعة انتعاش",
-    "تصميم",
-    "لون واحد يجمع العبوة والفاكهة، وقطرات الماء تعطي اللقطة إحساس البرودة والحركة.",
-    0,
-  ],
-  [
-    "trends",
-    "مو كل ترند لازم تستخدمه",
-    "ذكاء اصطناعي",
-    "هل يخدم الترند الرسالة؟ جرّب تقارن بين صورة كلاسيكية وتفصيل عصري يغيّر معناها.",
-    3,
-  ],
-  [
-    "social",
-    "تصاميم السوشيال ميديا",
-    "تصميم",
-    "قلم يتحول إلى صاروخ. استعارة بصرية تختصر لحظة انطلاق الفكرة.",
-    2,
-  ],
-  [
-    "stride",
-    "خطوة أسرع",
-    "تصميم",
-    "انحناء القماش البرتقالي يقود العين مع حركة الحذاء فوق الأزرق.",
-    4,
-  ],
-  [
-    "pistachio",
-    "فستق يذوب",
-    "تصميم",
-    "لقطة قريبة تبرز الملمس مع خلفية وردية تفصل الأخضر عن محيطه.",
-    5,
-  ],
-  [
-    "sound",
-    "نبض المعدن",
-    "ذكاء اصطناعي",
-    "يتحوّل لمعان السماعة إلى موجة فضية على خلفية حمراء.",
-    6,
-  ],
-  [
-    "amber",
-    "ظلّ العنبر",
-    "ذكاء اصطناعي",
-    "ضوء جانبي وظلال سعف النخيل يمنحان الزجاج عمقًا دافئًا.",
-    7,
-  ],
-];
-const titles = [
-  "فَشّة",
-  "وصف صورة؟",
-  "فكرة تطير",
-  "مو كل ترند",
-  "خطوة أسرع",
-  "فستق يذوب",
-  "نبض المعدن",
-  "ظلّ العنبر",
-];
 const gallery = $("#gallery"),
   slides = $("#slides"),
   works = $("#works"),
@@ -241,16 +222,6 @@ pause.onclick = () => {
   paused = !paused;
   pauseLabel();
 };
-const labels = [
-  ["#ffac77", "CITRUS", "إعلان مشروب بلون البرتقال ورذاذ الماء."],
-  ["#cbb7ef", "VISION", "كيف تتحوّل الكلمات إلى لقطة؟"],
-  ["#a9d3ef", "LIFT", "انطلاقة فكرة على شكل صاروخ."],
-  ["#c9df93", "TREND", "تمثال كلاسيكي بتفصيلة معاصرة."],
-  ["#a9bdf4", "STRIDE", "حملة رياضية تستكشف الخفّة والحركة."],
-  ["#f6bbc9", "PISTACHIO", "لون الفستق وملمس الصيف."],
-  ["#ed8c77", "SOUND", "تجربة في انعكاس المعدن وإيقاع الصوت."],
-  ["#efd194", "AMBER", "عطر دافئ بين الضوء وظلّ النخيل."],
-];
 function render() {
   gallery.replaceChildren();
   const strip = document.createElement("div");
@@ -263,7 +234,7 @@ function render() {
   ]) {
     const a = document.createElement("a");
     const [color, word, caption] = labels[img];
-    a.href = "#work/" + slug;
+    a.href = "work.html?project=" + slug;
     a.ariaLabel = title;
     a.style.setProperty("--paper-tone", color);
     a.innerHTML = `<div class="meta"><span>0${projects.findIndex((p) => p[0] === slug) + 1}</span><span>${category}</span></div>
@@ -278,7 +249,10 @@ function render() {
   const links = document.createElement("div");
   links.className = "accessibleWorks";
   links.innerHTML = list
-    .map(([slug, title]) => '<a href="#work/' + slug + '">' + title + "</a>")
+    .map(
+      ([slug, title]) =>
+        '<a href="work.html?project=' + slug + '">' + title + "</a>",
+    )
     .join("");
   gallery.append(links);
   syncDeck();
@@ -388,25 +362,35 @@ for (const name of new Set(["الكل", ...projects.map((p) => p[2])])) {
   $("#filters").append(b);
 }
 $("#filters button").click();
-const brief = $("#brief"),
-  article = $("article");
-let source = null,
-  opened = null;
+const brief = $("#brief");
 document.addEventListener("click", (e) => {
-  const link = e.target.closest('a[href^="#work/"]');
-  if (link) source = link;
+  const link = e.target.closest('a[href^="work.html?project="]');
+  if (link && normalClick(e)) {
+    const project = projects.find((p) => link.href.endsWith("=" + p[0]));
+    history.replaceState(
+      {
+        ...history.state,
+        deck: {
+          y: scrollY,
+          phase,
+          paused,
+          filter: $("#filters .selected").textContent,
+          extended: $("#journey").classList.contains("extended"),
+        },
+      },
+      "",
+    );
+    gateway(e, link, labels[project[4]][0]);
+    return;
+  }
   const order = e.target.closest("[data-order]");
   if (!order) return;
-  const ref = opened ? "\n" + location.href : "";
-  article.hidden = true;
   brief.hidden = false;
-  $("#return").hidden = !opened;
   $("#brief output").textContent = "";
   $("textarea").value =
     "هلا حسن، حاب أحچي وياك عن «" +
     order.dataset.order +
     "». ممكن نناقش التفاصيل والتكلفة؟" +
-    ref +
     "\nمشروعي: …\nالمنصّة وعدد التصاميم: …\nالموعد المطلوب: …";
   modal.showModal();
   modal.scrollTop = 0;
@@ -422,56 +406,23 @@ brief.onsubmit = async (e) => {
     $("#brief output").textContent = "الرسالة محدّدة، انسخها يدويًا.";
   }
 };
-$("#return").onclick = () => route();
-function route() {
-  const project = projects.find((p) => location.hash === "#work/" + p[0]);
-  if (!project) {
-    modal.close();
-    opened = null;
-    source = null;
-    return;
-  }
-  opened = project;
-  const [slug, title, category, desc, img] = project;
-  const pool = list.includes(project) ? list : projects;
-  const next = pool[(pool.indexOf(project) + 1) % pool.length];
-  brief.hidden = true;
-  article.hidden = false;
-  const goal = [
-    "إطلاق مشروب برتقال خيالي باسم فشّة، بلقطة توصل البرودة قبل قراءة النص.",
-    "تبسيط كتابة وصف الصور بمثال واضح للمبتدئين.",
-    "تحويل لحظة بداية المشروع إلى غلاف يلهم المصمّمين.",
-    "طرح سؤال عن الموضة من خلال التناقض بين زمنين.",
-    "إظهار خفة الحذاء الرياضي.",
-    "تقديم نكهة صيفية مرحة.",
-    "ترجمة الصوت إلى حركة مرئية.",
-    "تقديم العطر في مشهد صحراوي هادئ.",
-  ][img];
-  const slogan = titles[img];
-  article.innerHTML = `<div class="case"><div class="poster"><img src="art${img}.webp" alt="${title}"><b>${slogan}</b></div>
- <div><small>${category} · نموذج شخصي بصورة مولّدة</small><h2>${title}</h2><h3>المطلوب</h3><p>${goal}</p><h3>القرار البصري</h3><p>${desc}</p><button class="dark" data-order="${title}">أريد شغل بهالأسلوب ←</button></div></div>
- <h3>تطبيق الفكرة على المنشور والستوري</h3>
- <div class="variants"><div style="background-image:url(art${img}.webp)"><b>${slogan}</b></div><div style="background-image:url(art${img}.webp)"><b>${["بارد للآخر!", "ابدأ من الضوء", "أطلق فكرتك", "اختار أسلوبك", "انطلق", "ذوق الصيف", "اسمع الفرق", "أثر يبقى"][img]}</b></div></div>
- ${pool.length > 1 ? '<button id="another">العمل التالي ←</button>' : ""} <a href="#works">ارجع للمعرض</a>`;
-  if ($("#another"))
-    $("#another").onclick = () => location.replace("#work/" + next[0]);
-  modal.showModal();
-  modal.scrollTop = 0;
-}
-onhashchange = route;
-function closeWork() {
-  modal.close();
-  if (!opened) return;
-  const section = source?.closest("section") || $("#works");
-  history.replaceState(null, "", "#" + section.id);
-  if (!source?.isConnected) section.scrollIntoView({ behavior: "instant" });
-  else source.focus({ preventScroll: true });
-  opened = null;
-  source = null;
-}
-$("#close").onclick = closeWork;
-modal.oncancel = closeWork;
-route();
+$("#close").onclick = () => modal.close();
+const legacy = projects.find((p) => location.hash === "#work/" + p[0]);
+if (legacy) location.replace("work.html?project=" + legacy[0]);
+addEventListener("pageshow", () => {
+  const deck = history.state?.deck;
+  if (!deck) return;
+  $("#journey").classList.toggle("extended", deck.extended);
+  Array.from($("#filters").children)
+    .find((b) => b.textContent === deck.filter)
+    ?.click();
+  phase = deck.phase;
+  paused = deck.paused;
+  pauseLabel();
+  scrollTo({ top: deck.y, behavior: "instant" });
+  syncDeck();
+  history.replaceState({ ...history.state, deck: null }, "");
+});
 const journey = $("#journey"),
   stage = $(".stage"),
   portal = $("#portal"),
@@ -495,7 +446,7 @@ const chapters = [
   [
     "المنشور",
     "صار الغلاف جاهز. راجع حجم العنوان وشكل الصورة مثل ما راح تشوفها على الموبايل.",
-    '<a class="pill" href="#work/photo">افتح الغلاف ←</a>',
+    '<a class="pill" href="work.html?project=photo">افتح الغلاف ←</a>',
   ],
 ];
 let chapter = -1,

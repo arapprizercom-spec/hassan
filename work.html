@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>أعمال حسن</title>
+    <link rel="stylesheet" href="work.css" />
+    <script src="projects.js"></script>
+  </head>
+  <body>
+    <header>
+      <a id="back" href="./#works">→ المعرض</a><span id="counter"></span
+      ><a href="#request">اطلب تصميمًا ←</a>
+    </header>
+    <main>
+      <div id="track">
+        <section class="stage">
+          <div class="cover">
+            <div class="word" dir="ltr"></div>
+            <div class="item"></div>
+            <div class="heading">
+              <small></small>
+              <h1></h1>
+            </div>
+            <a href="#idea">اكتشف الفكرة ↓</a>
+          </div>
+          <div class="reveal"><img alt="" /><strong></strong></div>
+        </section>
+      </div>
+      <section id="idea">
+        <div>
+          <small>01　/　الفكرة</small>
+          <h2></h2>
+          <p></p>
+          <h3>القرار البصري</h3>
+          <p></p>
+          <button id="zoom" aria-pressed="false">كبّر التفاصيل ＋</button>
+        </div>
+        <div class="inspect"><img alt="" /></div>
+      </section>
+      <section id="formats">
+        <div>
+          <small>02　/　التطبيق</small>
+          <h2>غيّر المقاس</h2>
+          <p>
+            جرّب الغلاف في الخلاصة والستوري، وحرّك الصورة لاختيار الجزء اللي يظهر
+            بالإطار.
+          </p>
+          <div class="sizes">
+            <button aria-pressed="true">منشور</button
+            ><button aria-pressed="false">ستوري</button
+            ><button aria-pressed="false">مربّع</button>
+          </div>
+          <label>موضع الصورة<input type="range" value="50" /></label>
+        </div>
+        <div class="studio">
+          <div class="print"><img alt="" /><b></b></div>
+        </div>
+      </section>
+      <section id="request">
+        <div>
+          <small>03　/　تواصل</small>
+          <h2>عجبك الأسلوب؟</h2>
+          <p>عدّل الرسالة وانسخها، ثم الصقها في محادثة إنستغرام.</p>
+        </div>
+        <div>
+          <textarea aria-label="رسالتك لحسن" rows="6"></textarea
+          ><button id="copy">انسخ الرسالة</button>
+          <a
+            href="https://www.instagram.com/js58_/"
+            target="_blank"
+            rel="noopener"
+            >افتح إنستغرام ←</a
+          ><output aria-live="polite"></output>
+        </div>
+      </section>
+      <a id="next"
+        ><div>
+          <small>العمل التالي</small>
+          <h2></h2>
+        </div>
+        <div class="item"></div
+      ></a>
+    </main>
+    <script src="work.js"></script>
+  </body>
+</html>
