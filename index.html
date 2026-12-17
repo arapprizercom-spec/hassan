@@ -1,34 +1,211 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>حسن — من زاويتين</title>
-<meta name="description" content="تصاميم حسن للسوشيال ميديا وتجارب الصور والذكاء الاصطناعي">
-<link rel="stylesheet" href="style.css">
-<svg style="position:absolute;width:0;height:0"><symbol id="glasses" viewBox="0 0 64 28"><path fill="currentColor" d="M0 4Q13 0 28 4Q32 6 36 4Q50 0 64 4L63 10C60 11 63 25 53 26H43Q35 26 34 13Q32 10 30 13Q28 26 19 26H11C1 26 5 11 1 10Z"/><path stroke="var(--paper)" stroke-width="3" d="M48 8l-6 10M54 8l-4 7"/></symbol><symbol id="arrow" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" fill="none" d="M20 20L4 4M4 19V4H19"/></symbol></svg>
-<header><a class="logo" href="#home"><svg><use href="#glasses"/></svg>حسن</a>
-<nav><a href="#home">الرئيسية</a><a href="#works">أعمالي</a><a href="#journey">الرحلة</a><a href="#about">عنّي</a></nav>
-<a class="pill" href="#contact">خلّينا نحچي <svg><use href="#arrow"/></svg></a><button id="menu" aria-label="القائمة">☰</button></header>
-<main id="home">
-<div class="hero">
-<div class="intro"><div class="hello"><i></i> أهلًا، أنا حسن <b dir="ltr">@js58_</b></div>
-<h1>مصمّم<span class="rays"></span><br>وصانع <em>محتوى</em></h1>
-<p>أصمّم للسوشيال ميديا وأشارك تجاربي مع الصور والذكاء الاصطناعي.</p></div>
-<div class="actions"><a class="pill dark" href="#works">شوف أعمالي <svg><use href="#arrow"/></svg></a><button class="start">ابدأ الرحلة <span>↓</span></button></div>
-<button id="portrait" aria-label="بدّل بين حسن والشخصية" aria-pressed="false"><span class="back"></span>
-<span class="hint">مرّر على النظارة<svg viewBox="0 0 110 75"><path d="M5 2Q0 68 101 56M85 44l18 12-17 14" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></span>
-<svg class="badge" viewBox="-55 -55 110 110"><polygon fill="#95bc42"/><g stroke="#141511" stroke-width="4" fill="none" stroke-linecap="round"><path d="M-23 5Q0 39 23 5M-27 9l8-7M19 2l8 7"/><path stroke-width="7" d="M-9 -17v9M9 -17v9"/></g></svg></button>
-</div>
-<div class="ticker"><div></div></div>
-<section id="journey"><div class="invite"><h2>شلون تتحوّل الفكرة إلى منشور؟</h2><button class="start pill">ابدأ الرحلة ↓</button></div>
-<div id="track" hidden><div class="stage">
-<a href="#works">تخطَّ إلى المعرض ↓</a>
-<div id="scene"></div><div class="controls"><button id="prev">→ السابق</button><output></output><button id="next">التالي ←</button></div></div></div></section>
-<section id="works"><h2>أعمال مختارة <strong>✳</strong></h2><p>أغلفة تجريبية مولّدة بانتظار التصاميم الأصلية</p>
-<div class="tools"><div id="filters"></div><button id="mode">عرض شبكي ⊞</button></div>
-<div id="gallery"></div><div class="controls" id="slides"><button aria-label="السابق">→</button><output></output><button aria-label="التالي">←</button></div></section>
-<section id="about"><div class="avatar"></div><div><h2>حسن من زاويتين</h2><p>أنا حسن، مصمّم وصانع محتوى. هنا أجمع تصاميمي وتجارب الصور وأفكار أشاركها على إنستغرام. وإذا تحب التقنية، تلقاني على <a dir="ltr" href="https://www.instagram.com/iqitg/">@iqitg</a></p></div></section>
-</main>
-<footer id="contact"><svg><use href="#glasses"/></svg><h2>عندك فكرة؟ خلّينا نحچي</h2><div class="actions"><a class="pill" href="https://www.instagram.com/js58_/">تواصل على إنستغرام ↖</a><button id="copy">نسخ المعرّف</button><a href="https://www.instagram.com/iqitg/">المحتوى التقني</a><a href="#home">من البداية ↑</a></div></footer>
-<dialog><button id="close" aria-label="إغلاق">×</button><article></article></dialog>
-<script src="app.js"></script>
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <title>حسن — من زاويتين</title>
+  <link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2732%27 fill=%27%23ffc400%27/%3E%3Cpath d=%27M4 23h56l-5 19H37l-5-12-5 12H9Z%27/%3E%3C/svg%3E"
+  />
+  <meta
+    name="description"
+    content="تصاميم حسن للسوشيال ميديا وتجارب الصور والذكاء الاصطناعي"
+  />
+  <link rel="stylesheet" href="style.css?v=3" />
+  <svg style="position: absolute; width: 0; height: 0">
+    <symbol id="glasses" viewBox="0 0 64 28">
+      <path
+        fill="currentColor"
+        d="M0 4Q13 0 28 4Q32 6 36 4Q50 0 64 4L63 10C60 11 63 25 53 26H43Q35 26 34 13Q32 10 30 13Q28 26 19 26H11C1 26 5 11 1 10Z"
+      />
+      <path stroke="var(--paper)" stroke-width="3" d="M48 8l-6 10M54 8l-4 7" />
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24">
+      <path
+        stroke="currentColor"
+        stroke-width="2"
+        fill="none"
+        d="M20 20L4 4M4 19V4H19"
+      />
+    </symbol>
+  </svg>
+  <header>
+    <div id="progress"></div>
+    <a class="logo" href="#home"
+      ><svg><use href="#glasses" /></svg>حسن</a
+    >
+    <nav>
+      <a href="#home">الرئيسية</a><a href="#journey">الرحلة</a
+      ><a href="#works">أعمالي</a><a href="#lab">المختبر</a
+      ><a href="#about">عنّي</a>
+    </nav>
+    <a class="pill" href="#contact"
+      >خلّينا نحچي <svg><use href="#arrow" /></svg></a
+    ><button id="menu" aria-label="القائمة">☰</button>
+  </header>
+  <main id="home">
+    <div class="hero">
+      <div class="intro">
+        <div class="hello"><i></i> أهلًا، أنا حسن <b dir="ltr">@js58_</b></div>
+        <h1>مصمّم<span class="rays"></span><br />وصانع <em>محتوى</em></h1>
+        <p>أصمّم للسوشيال ميديا وأشارك تجاربي مع الصور والذكاء الاصطناعي.</p>
+      </div>
+      <div class="actions">
+        <a class="pill dark" href="#works"
+          >شوف أعمالي <svg><use href="#arrow" /></svg></a
+        ><button class="start">ابدأ الرحلة <span>↓</span></button>
+      </div>
+      <button
+        id="portrait"
+        aria-label="بدّل بين حسن والشخصية"
+        aria-pressed="false"
+      >
+        <canvas aria-hidden="true"></canvas
+        ><span class="switch">أظهر الشخصية ◐</span>
+        <span class="hint"
+          >حرّك المؤشر هنا<svg viewBox="0 0 110 75">
+            <path
+              d="M5 2Q0 68 101 56M85 44l18 12-17 14"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.6"
+            /></svg
+        ></span>
+        <svg class="badge" viewBox="-55 -55 110 110">
+          <polygon fill="#95bc42" />
+          <g
+            stroke="#141511"
+            stroke-width="4"
+            fill="none"
+            stroke-linecap="round"
+          >
+            <path d="M-23 5Q0 39 23 5M-27 9l8-7M19 2l8 7" />
+            <path stroke-width="7" d="M-9 -17v9M9 -17v9" />
+          </g>
+        </svg>
+      </button>
+    </div>
+
+    <a class="strip" href="#work/photo"
+      ><img src="art1.webp" alt="" /> من المعرض <b>كيف تكتب وصف صورة؟</b> ←
+      <small dir="ltr">01 / 04</small></a
+    >
+    <section id="journey">
+      <div class="stage">
+        <div class="rail">
+          <span>من نظرة إلى منشور</span><a href="#works">تخطَّ إلى المعرض ↓</a>
+        </div>
+        <div id="world">
+          <div id="portal">
+            <svg><use href="#glasses" /></svg>
+          </div>
+          <div class="frame">
+            <div class="print">
+              <img src="art1.webp" alt="شخصية تلفزيون تحمل كاميرا" /><b
+                >كيف تكتب<br />وصف صورة؟</b
+              >
+            </div>
+          </div>
+          <div class="orbit">
+            <img src="art0.webp" alt="" /><img src="art2.webp" alt="" /><img
+              src="art3.webp"
+              alt=""
+            />
+          </div>
+        </div>
+        <div class="story">
+          <small dir="ltr" id="number"></small>
+          <h2></h2>
+          <p></p>
+          <div id="choices"></div>
+        </div>
+        <div class="rail bottom">
+          <button id="prev">→ السابق</button>
+          <div id="steps"></div>
+          <button id="next">التالي ←</button>
+        </div>
+      </div>
+    </section>
+    <section id="works">
+      <h2>أعمال مختارة <strong>✳</strong></h2>
+      <p>أغلفة تجريبية مولّدة بانتظار التصاميم الأصلية</p>
+      <div class="tools">
+        <div id="filters"></div>
+        <button id="mode">عرض منزلق</button>
+      </div>
+      <div id="gallery"></div>
+      <div class="controls" id="slides">
+        <button aria-label="السابق">→</button><output></output
+        ><button aria-label="التالي">←</button>
+      </div>
+    </section>
+    <section id="lab">
+      <div>
+        <small>مختبر الصورة / 01</small>
+        <h2>غيّر جوّ اللقطة</h2>
+        <p>
+          نفس الصورة، وثلاث معالجات لونية. اسحب الخط حتى تقارن النتيجة بالأصل.
+        </p>
+        <div id="looks">
+          <button>سينمائي</button><button>فيلم قديم</button
+          ><button>أبيض وأسود</button>
+        </div>
+        <p id="note"></p>
+      </div>
+      <div class="grade">
+        <img src="art0.webp" alt="علبة برتقال" /><img src="art0.webp" alt="" />
+        <div></div>
+        <input
+          type="range"
+          value="50"
+          aria-label="حد المقارنة بين الأصل والمعالجة"
+        />
+      </div>
+    </section>
+    <section id="about">
+      <div class="avatar"></div>
+      <div>
+        <h2>حسن من زاويتين</h2>
+        <p>
+          أنا حسن، مصمّم وصانع محتوى. هنا أجمع تصاميمي وتجارب الصور وأفكار
+          أشاركها على إنستغرام. وإذا تحب التقنية، تلقاني على
+          <a dir="ltr" href="https://www.instagram.com/iqitg/">@iqitg</a>
+        </p>
+        <details open>
+          <summary>التصميم للسوشيال ميديا</summary>
+          أبدأ بالسؤال اللي أريد القارئ يوقف عنده. بعدها أختار عنصر واحد يوصّل
+          الفكرة حتى لو شفت الغلاف بحجم صغير.
+        </details>
+        <details>
+          <summary>تجارب الذكاء الاصطناعي</summary>
+          أغيّر تفصيل واحد بكل تجربة، مرّة اتجاه الضوء ومرّة زاوية الكاميرا، وأقارن
+          النتائج حتى أعرف شنو فرّق باللقطة.
+        </details>
+        <details>
+          <summary>صناعة المحتوى</summary>
+          أحوّل التجربة إلى خطوات قصيرة، من الوصف الأول إلى الصورة النهائية، حتى
+          تگدر تجرّبها بطريقتك.
+        </details>
+        <a class="pill" href="#journey">أعد الرحلة ↑</a>
+      </div>
+    </section>
+  </main>
+  <footer id="contact">
+    <svg><use href="#glasses" /></svg>
+    <h2>عندك فكرة؟ خلّينا نحچي</h2>
+    <div class="actions">
+      <a class="pill" href="https://www.instagram.com/js58_/"
+        >تواصل على إنستغرام ←</a
+      ><button id="copy">نسخ المعرّف</button
+      ><a href="https://www.instagram.com/iqitg/">المحتوى التقني</a
+      ><a href="#home">من البداية ↑</a>
+    </div>
+  </footer>
+  <dialog>
+    <button id="close" aria-label="إغلاق">×</button>
+    <article></article>
+  </dialog>
+  <script src="app.js?v=3" defer></script>
 </html>
