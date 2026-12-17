@@ -241,37 +241,40 @@ pause.onclick = () => {
   paused = !paused;
   pauseLabel();
 };
+const labels = [
+  ["#ffac77", "CITRUS", "إعلان مشروب بلون البرتقال ورذاذ الماء."],
+  ["#cbb7ef", "VISION", "كيف تتحوّل الكلمات إلى لقطة؟"],
+  ["#a9d3ef", "LIFT", "انطلاقة فكرة على شكل صاروخ."],
+  ["#c9df93", "TREND", "تمثال كلاسيكي بتفصيلة معاصرة."],
+  ["#a9bdf4", "STRIDE", "حملة رياضية تستكشف الخفّة والحركة."],
+  ["#f6bbc9", "PISTACHIO", "لون الفستق وملمس الصيف."],
+  ["#ed8c77", "SOUND", "تجربة في انعكاس المعدن وإيقاع الصوت."],
+  ["#efd194", "AMBER", "عطر دافئ بين الضوء وظلّ النخيل."],
+];
 function render() {
   gallery.replaceChildren();
-  for (let row = 0; row < 2; row++) {
-    const strip = document.createElement("div");
-    strip.className = "film";
-    const reel = document.createElement("div");
-    reel.className = "reel";
-    const items =
-      list.length === 8
-        ? list.filter((item, i) => i % 2 === row)
-        : row
-          ? [...list].reverse()
-          : list;
-    for (let k = 0; k < Math.ceil(8 / items.length); k++) {
-      for (const [slug, title, , , img] of items) {
-        const a = document.createElement("a");
-        a.href = "#work/" + slug;
-        a.ariaLabel = title;
-        a.innerHTML =
-          '<div class="poster"><img draggable="false" src="art' +
-          img +
-          '.webp" alt=""><b>' +
-          titles[img] +
-          "</b></div>";
-        a.tabIndex = -1;
-        reel.append(a);
-      }
-    }
-    strip.append(reel, reel.cloneNode(true), reel.cloneNode(true));
-    gallery.append(strip);
+  const strip = document.createElement("div");
+  strip.className = "film";
+  const reel = document.createElement("div");
+  reel.className = "reel";
+  for (const [slug, title, category, , img] of [
+    list[0],
+    ...list.slice(1).reverse(),
+  ]) {
+    const a = document.createElement("a");
+    const [color, word, caption] = labels[img];
+    a.href = "#work/" + slug;
+    a.ariaLabel = title;
+    a.style.setProperty("--paper-tone", color);
+    a.innerHTML = `<div class="meta"><span>0${projects.findIndex((p) => p[0] === slug) + 1}</span><span>${category}</span></div>
+ <span class="ghost" aria-hidden="true">${word}</span>
+ <span class="object" style="background-position:${((img % 4) * 100) / 3}% ${img < 4 ? 0 : 100}%" aria-hidden="true"></span>
+ <div class="caption"><strong>${title}</strong><small>${caption}</small></div>`;
+    a.tabIndex = -1;
+    reel.append(a);
   }
+  strip.append(reel, reel.cloneNode(true), reel.cloneNode(true));
+  gallery.append(strip);
   const links = document.createElement("div");
   links.className = "accessibleWorks";
   links.innerHTML = list
@@ -293,13 +296,22 @@ function syncDeck() {
   );
   const unit = gallery.querySelector(".reel")?.getBoundingClientRect().width;
   if (!unit) return;
+  const strip = gallery.firstElementChild;
+  const pitch = unit / list.length;
   const distance =
-    phase + (reduced.matches ? 0 : (progress * unit * list.length) / 16);
-  gallery.querySelectorAll(".film").forEach((strip, i) => {
-    const offset = (distance * (i ? -1 : 1) + unit * (i ? 0.545 : 0.06)) % unit;
-    strip.style.transform =
-      "translate3d(" + (((offset + unit) % unit) - unit) + "px,0,0)";
-  });
+    phase + (reduced.matches ? 0 : progress * pitch * (list.length - 1));
+  const offset = (distance + gallery.clientWidth / 2 - pitch * 0.5) % unit;
+  const x = ((offset + unit) % unit) - unit;
+  strip.style.transform = "translate3d(" + x + "px,0,0)";
+  if (!reduced.matches)
+    strip.querySelectorAll("a").forEach((card, i) => {
+      const pos = x + (i + 0.5) * pitch;
+      if (pos > -pitch && pos < gallery.clientWidth + pitch)
+        card.style.setProperty(
+          "--pan",
+          (pos / gallery.clientWidth - 0.5).toFixed(4),
+        );
+    });
 }
 function tick(now) {
   if ((!paused || slideBy) && !dragging && !modal.open) {
@@ -308,8 +320,7 @@ function tick(now) {
     phase += step;
     if (!paused)
       phase +=
-        Math.min(60, now - lastTime) *
-        (gallery.matches(":hover") ? 0.011 : 0.034);
+        Math.min(60, now - lastTime) * (gallery.matches(":hover") ? 0 : 0.026);
     syncDeck();
   }
   lastTime = now;
@@ -336,7 +347,10 @@ gallery.onpointermove = (e) => {
 gallery.onpointercancel = gallery.onpointerup = () => (dragging = null);
 gallery.ondragstart = () => false;
 function move(dir) {
-  slideBy += dir * (gallery.querySelector(".poster").offsetWidth + 14);
+  slideBy +=
+    dir *
+    (gallery.querySelector(".reel").getBoundingClientRect().width /
+      list.length);
   if (reduced.matches) {
     phase += slideBy;
     slideBy = 0;
