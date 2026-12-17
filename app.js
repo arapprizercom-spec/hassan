@@ -154,15 +154,6 @@ $("#menu").onclick = () => nav.classList.toggle("open");
 document.addEventListener("click", (e) => {
   if (!e.target.closest("#menu")) nav.classList.remove("open");
 });
-$("#copy").onclick = async (e) => {
-  const btn = e.currentTarget;
-  try {
-    await navigator.clipboard.writeText("@js58_");
-    btn.textContent = "تم النسخ";
-  } catch {
-    prompt("انسخ المعرّف", "@js58_");
-  }
-};
 const projects = [
   [
     "photo",
@@ -192,76 +183,172 @@ const projects = [
     "قلم يتحول إلى صاروخ. استعارة بصرية تختصر لحظة انطلاق الفكرة.",
     2,
   ],
+  [
+    "stride",
+    "خطوة أسرع",
+    "تصميم",
+    "انحناء القماش البرتقالي يقود العين مع حركة الحذاء فوق الأزرق.",
+    4,
+  ],
+  [
+    "pistachio",
+    "فستق يذوب",
+    "تصميم",
+    "لقطة قريبة تبرز الملمس مع خلفية وردية تفصل الأخضر عن محيطه.",
+    5,
+  ],
+  [
+    "sound",
+    "نبض المعدن",
+    "ذكاء اصطناعي",
+    "يتحوّل لمعان السماعة إلى موجة فضية على خلفية حمراء.",
+    6,
+  ],
+  [
+    "amber",
+    "ظلّ العنبر",
+    "ذكاء اصطناعي",
+    "ضوء جانبي وظلال سعف النخيل يمنحان الزجاج عمقًا دافئًا.",
+    7,
+  ],
+];
+const titles = [
+  "فَشّة",
+  "وصف صورة؟",
+  "فكرة تطير",
+  "مو كل ترند",
+  "خطوة أسرع",
+  "فستق يذوب",
+  "نبض المعدن",
+  "ظلّ العنبر",
 ];
 const gallery = $("#gallery"),
   slides = $("#slides"),
   works = $("#works"),
   modal = $("dialog");
 let list = projects,
-  index = 0;
-let drag = null;
+  paused = reduced.matches,
+  phase = 0,
+  dragging = null,
+  slideBy = 0,
+  lastTime = 0;
+const pause = $("#pause");
+function pauseLabel() {
+  pause.textContent = paused ? "تشغيل الحركة ◀" : "إيقاف الحركة Ⅱ";
+}
+pauseLabel();
+pause.onclick = () => {
+  paused = !paused;
+  pauseLabel();
+};
 function render() {
-  works.style.setProperty("--slides", list.length - 1);
-  gallery.innerHTML = list
-    .map(([slug, title, category, , img]) => {
-      return (
-        '<a href="#work/' +
-        slug +
-        '"><div class="poster"><img src="art' +
-        img +
-        '.webp" alt=""><b>' +
-        ["فَشّة", "وصف صورة؟", "فكرة تطير", "مو كل ترند"][img] +
-        "</b><span>0" +
-        (projects.findIndex((p) => p[0] === slug) + 1) +
-        " / 04</span></div>" +
-        title +
-        " ←<small>" +
-        category +
-        "</small></a>"
-      );
-    })
+  gallery.replaceChildren();
+  for (let row = 0; row < 2; row++) {
+    const strip = document.createElement("div");
+    strip.className = "film";
+    const reel = document.createElement("div");
+    reel.className = "reel";
+    const items =
+      list.length === 8
+        ? list.filter((item, i) => i % 2 === row)
+        : row
+          ? [...list].reverse()
+          : list;
+    for (let k = 0; k < Math.ceil(8 / items.length); k++) {
+      for (const [slug, title, , , img] of items) {
+        const a = document.createElement("a");
+        a.href = "#work/" + slug;
+        a.ariaLabel = title;
+        a.innerHTML =
+          '<div class="poster"><img draggable="false" src="art' +
+          img +
+          '.webp" alt=""><b>' +
+          titles[img] +
+          "</b></div>";
+        a.tabIndex = -1;
+        reel.append(a);
+      }
+    }
+    strip.append(reel, reel.cloneNode(true), reel.cloneNode(true));
+    gallery.append(strip);
+  }
+  const links = document.createElement("div");
+  links.className = "accessibleWorks";
+  links.innerHTML = list
+    .map(([slug, title]) => '<a href="#work/' + slug + '">' + title + "</a>")
     .join("");
-  slides.hidden = list.length === 1;
-  const thumbs = $("#thumbs");
-  thumbs.hidden = slides.hidden;
-  thumbs.replaceChildren();
-  list.forEach(([, title, , , img], i) => {
-    const b = document.createElement("button");
-    b.ariaLabel = title;
-    b.style.backgroundImage = "url(art" + img + ".webp)";
-    b.onclick = () => selectCard(i);
-    thumbs.append(b);
+  gallery.append(links);
+  syncDeck();
+}
+function syncDeck() {
+  const bounds = works.getBoundingClientRect();
+  if (bounds.bottom < 0 || bounds.top > innerHeight) return;
+  const progress = Math.min(
+    1,
+    Math.max(
+      0,
+      ($("header").offsetHeight - bounds.top) /
+        Math.max(1, bounds.height - $(".showcase").offsetHeight),
+    ),
+  );
+  const unit = gallery.querySelector(".reel")?.getBoundingClientRect().width;
+  if (!unit) return;
+  const distance =
+    phase + (reduced.matches ? 0 : (progress * unit * list.length) / 16);
+  gallery.querySelectorAll(".film").forEach((strip, i) => {
+    const offset = (distance * (i ? -1 : 1) + unit * (i ? 0.545 : 0.06)) % unit;
+    strip.style.transform =
+      "translate3d(" + (((offset + unit) % unit) - unit) + "px,0,0)";
   });
-  layoutCards(index);
 }
-function layoutCards(pos) {
-  const max = list.length - 1;
-  pos = Math.min(max, Math.max(0, pos));
-  index = Math.round(pos);
-  Array.from(gallery.children).forEach((card, i) => {
-    const delta = pos - i,
-      distance = Math.min(1, Math.abs(delta));
-    card.style.transform =
-      "translateX(" +
-      delta * 107 +
-      "%) translateY(" +
-      distance * 5 +
-      "%) rotate(" +
-      delta * 5 +
-      "deg) scale(" +
-      (1 - distance * 0.14) +
-      ")";
-    card.style.opacity = 1 - distance * 0.32;
-    card.tabIndex = i === index ? 0 : -1;
-    $("#thumbs").children[i].setAttribute("aria-pressed", i === index);
-  });
-  slides.firstElementChild.disabled = index === 0;
-  slides.lastElementChild.disabled = index === max;
-  $("#slides output").textContent = "0" + (index + 1) + " / 0" + list.length;
+function tick(now) {
+  if ((!paused || slideBy) && !dragging && !modal.open) {
+    const step = Math.abs(slideBy) < 0.5 ? slideBy : slideBy * 0.17;
+    slideBy -= step;
+    phase += step;
+    if (!paused)
+      phase +=
+        Math.min(60, now - lastTime) *
+        (gallery.matches(":hover") ? 0.011 : 0.034);
+    syncDeck();
+  }
+  lastTime = now;
+  requestAnimationFrame(tick);
 }
-function deckSpan() {
-  return works.offsetHeight - $(".showcase").offsetHeight;
+requestAnimationFrame(tick);
+gallery.onpointerdown = (e) => {
+  const row = e.target.closest(".film");
+  slideBy = 0;
+  if (row) dragging = { row, x: e.clientX, phase };
+};
+gallery.onpointermove = (e) => {
+  if (!dragging) return;
+  const dx = e.clientX - dragging.x;
+  if (Math.abs(dx) > 6 || dragging.moved) {
+    dragging.moved = true;
+    gallery.setPointerCapture(e.pointerId);
+    phase =
+      dragging.phase +
+      dx * (dragging.row === gallery.firstElementChild ? 1 : -1);
+    syncDeck();
+  }
+};
+gallery.onpointercancel = gallery.onpointerup = () => (dragging = null);
+gallery.ondragstart = () => false;
+function move(dir) {
+  slideBy += dir * (gallery.querySelector(".poster").offsetWidth + 14);
+  if (reduced.matches) {
+    phase += slideBy;
+    slideBy = 0;
+  }
+  syncDeck();
 }
+slides.firstElementChild.onclick = () => move(-1);
+slides.lastElementChild.onclick = () => move(1);
+works.onkeydown = (e) => {
+  if (e.key === "ArrowLeft") move(1);
+  if (e.key === "ArrowRight") move(-1);
+};
 for (const id of ["about", "services"]) {
   const anchor = document.createElement("div");
   $("#" + id).before(anchor);
@@ -274,87 +361,19 @@ for (const id of ["about", "services"]) {
     }),
   );
 }
-function syncDeck() {
-  if (drag || !deckSpan()) return;
-  const v =
-    ($("header").offsetHeight - works.getBoundingClientRect().top) / deckSpan();
-  layoutCards((v * 1.12 - 0.06) * (list.length - 1));
-}
-function selectCard(i) {
-  const max = list.length - 1;
-  i = Math.min(max, Math.max(0, i));
-  if (!deckSpan() || !max) {
-    layoutCards(i);
-    return;
-  }
-  scrollTo({
-    top:
-      works.offsetTop -
-      $("header").offsetHeight +
-      (deckSpan() * (i / max + 0.06)) / 1.12,
-    behavior: "smooth",
-  });
-}
 for (const name of new Set(["الكل", ...projects.map((p) => p[2])])) {
   const b = document.createElement("button");
   b.textContent = name;
   b.onclick = () => {
     $("#filters .selected")?.classList.remove("selected");
     b.className = "selected";
-    const keep =
-      works.getBoundingClientRect().top <= $("header").offsetHeight + 1;
     list = projects.filter((p) => name === "الكل" || p[2] === name);
-    index = 0;
+    phase = 0;
     render();
-    if (keep) works.scrollIntoView({ behavior: "instant" });
   };
   $("#filters").append(b);
 }
 $("#filters button").click();
-const shift = (n) => selectCard(index + n);
-slides.firstElementChild.onclick = () => shift(-1);
-slides.lastElementChild.onclick = () => shift(1);
-gallery.onpointerdown = (e) => {
-  drag = { x: e.clientX, i: index };
-};
-gallery.onpointermove = (e) => {
-  if (!drag) return;
-  const d = e.clientX - drag.x;
-  if (Math.abs(d) > 8 || drag.moved) {
-    drag.moved = true;
-    gallery.setPointerCapture(e.pointerId);
-    layoutCards(drag.i + d / gallery.firstElementChild.offsetWidth);
-  }
-};
-gallery.onpointercancel = () => {
-  drag = null;
-  syncDeck();
-};
-gallery.onpointerup = (e) => {
-  if (!drag) return;
-  const { x, i, moved } = drag;
-  drag = null;
-  if (!moved) return;
-  const d = e.clientX - x;
-  const target = Math.min(
-    list.length - 1,
-    Math.max(0, i + (Math.abs(d) > 35 ? Math.sign(d) : 0)),
-  );
-  layoutCards(target);
-  if (deckSpan() && list.length > 1)
-    scrollTo({
-      top:
-        works.offsetTop -
-        $("header").offsetHeight +
-        (deckSpan() * (target / (list.length - 1) + 0.06)) / 1.12,
-      behavior: "instant",
-    });
-};
-gallery.ondragstart = (e) => e.preventDefault();
-$("#works").onkeydown = (e) => {
-  if (e.key === "ArrowLeft") shift(1);
-  if (e.key === "ArrowRight") shift(-1);
-};
 const brief = $("#brief"),
   article = $("article");
 let source = null,
@@ -409,12 +428,16 @@ function route() {
     "تبسيط كتابة وصف الصور بمثال واضح للمبتدئين.",
     "تحويل لحظة بداية المشروع إلى غلاف يلهم المصمّمين.",
     "طرح سؤال عن الموضة من خلال التناقض بين زمنين.",
+    "إظهار خفة الحذاء الرياضي.",
+    "تقديم نكهة صيفية مرحة.",
+    "ترجمة الصوت إلى حركة مرئية.",
+    "تقديم العطر في مشهد صحراوي هادئ.",
   ][img];
-  const slogan = ["فَشّة", "وصف صورة؟", "فكرة تطير", "مو كل ترند"][img];
+  const slogan = titles[img];
   article.innerHTML = `<div class="case"><div class="poster"><img src="art${img}.webp" alt="${title}"><b>${slogan}</b></div>
  <div><small>${category} · نموذج شخصي بصورة مولّدة</small><h2>${title}</h2><h3>المطلوب</h3><p>${goal}</p><h3>القرار البصري</h3><p>${desc}</p><button class="dark" data-order="${title}">أريد شغل بهالأسلوب ←</button></div></div>
  <h3>تطبيق الفكرة على المنشور والستوري</h3>
- <div class="variants"><div style="background-image:url(art${img}.webp)"><b>${slogan}</b></div><div style="background-image:url(art${img}.webp)"><b>${["بارد للآخر!", "ابدأ من الضوء", "أطلق فكرتك", "اختار أسلوبك"][img]}</b></div></div>
+ <div class="variants"><div style="background-image:url(art${img}.webp)"><b>${slogan}</b></div><div style="background-image:url(art${img}.webp)"><b>${["بارد للآخر!", "ابدأ من الضوء", "أطلق فكرتك", "اختار أسلوبك", "انطلق", "ذوق الصيف", "اسمع الفرق", "أثر يبقى"][img]}</b></div></div>
  ${pool.length > 1 ? '<button id="another">العمل التالي ←</button>' : ""} <a href="#works">ارجع للمعرض</a>`;
   if ($("#another"))
     $("#another").onclick = () => location.replace("#work/" + next[0]);
@@ -442,8 +465,8 @@ const journey = $("#journey"),
 const chapters = [
   [
     "النظرة",
-    "أول شي يلفتني؟ التفاصيل. حرّك النظارة وشوف شنو ينعكس بالعدسة.",
-    "<button>قارن الصورتين</button>",
+    "شوف انعكاس الكاميرا بالعدسة. مرّر حتى تدخل للصورة.",
+    "<button>شوف الزاويتين</button>",
   ],
   [
     "الفكرة",
@@ -457,7 +480,7 @@ const chapters = [
   ],
   [
     "المنشور",
-    "وهنا تصير الفكرة غلاف. من كاميرا صغيرة إلى سؤال يفتح القصة.",
+    "صار الغلاف جاهز. راجع حجم العنوان وشكل الصورة مثل ما راح تشوفها على الموبايل.",
     '<a class="pill" href="#work/photo">افتح الغلاف ←</a>',
   ],
 ];
@@ -488,7 +511,7 @@ function go(n) {
 }
 chapters.forEach(([name], i) => {
   const b = document.createElement("button");
-  b.textContent = "0" + (i + 1);
+  b.textContent = name;
   b.title = name;
   b.onclick = () => go(i);
   $("#steps").append(b);
@@ -551,17 +574,46 @@ function story(v) {
         { duration: 420 },
       );
   }
-  const zoom = ease((v - 0.25) / 0.75);
+  const zoom = ease((v - 0.25) / 0.69);
+  stage.style.setProperty("--progress", v / 4);
+  stage.style.setProperty("--hue", 258 + 30 * Math.sin(v * 1.8));
+  const fly = ease((v - 0.66) / 0.65);
+  const explode = ease((v - 1.55) / 0.65) * (1 - ease((v - 2.28) / 0.55));
+  const phone = ease((v - 2.7) / 0.67);
+  world.style.setProperty("--phone", phone);
+  world.style.setProperty("--explode", explode);
+  world.querySelectorAll(".tunnel span").forEach((ring, i) => {
+    const z = (i / 7 + v * 0.71) % 1;
+    ring.style.transform =
+      "rotate(" +
+      (v * 33 + z * 60) +
+      "deg) scale(" +
+      (0.08 + z * z * 1.57) +
+      ")";
+    ring.style.opacity = Math.sin(z * Math.PI) * 0.43;
+  });
+  world.querySelectorAll(".orbit img").forEach((img, i) => {
+    const angle = (2 * Math.PI * i) / 3 + v * 2.3;
+    img.style.transform =
+      "translate(-50%,-50%) translate3d(" +
+      Math.cos(angle) * 162 +
+      "%," +
+      Math.sin(angle) * 121 +
+      "%," +
+      Math.sin(angle) * 155 +
+      "px) rotate(" +
+      Math.sin(angle) * 17 +
+      "deg)";
+  });
   portal.style.setProperty("--lens", 1 + zoom * 4);
   portal.style.opacity = 1 - ease((v - 0.82) / 0.18);
   if (draw && v < 1.02) draw(zoom, mx, my);
   const arrive = ease((v - 0.82) / 0.27),
-    assemble = ease((v - 1.6) / 1.25),
-    finish = ease((v - 2.72) / 0.65);
+    assemble = ease((v - 1.6) / 1.25);
   world.style.setProperty("--enter", arrive);
   world.style.setProperty(
     "--scale",
-    1.75 - 0.99 * arrive + 0.22 * assemble - 0.13 * finish,
+    2.25 - 1.51 * fly + 0.19 * assemble - 0.16 * phone,
   );
   world.style.setProperty("--turn", (1 - assemble) * -13 + "deg");
   world.style.setProperty("--offset", (1 - assemble) * 75 + "%");
@@ -572,7 +624,7 @@ function story(v) {
 }
 $("#prev").onclick = () => go(chapter - 1);
 $("#next").onclick = () => go(chapter + 1);
-$("#expand").onclick = $(".start").onclick = () => {
+$(".start").onclick = () => {
   journey.classList.add("extended");
   story(0);
   journey.scrollIntoView();
@@ -595,7 +647,7 @@ const load = new IntersectionObserver(
   (entries) => {
     if (!entries[0].isIntersecting) return;
     load.disconnect();
-    import("./glasses.js")
+    import("./glasses.js?v=6")
       .then((m) => {
         draw = m.mount(portal);
         story(position);
@@ -605,37 +657,6 @@ const load = new IntersectionObserver(
   { rootMargin: "500px" },
 );
 load.observe(journey);
-const flight = $(".print img").cloneNode();
-flight.id = "landing";
-flight.hidden = true;
-flight.alt = "";
-document.body.append(flight);
-function land() {
-  const end = gallery.querySelector('a[href="#work/photo"] img');
-  const start = $(".print img");
-  const y = stage.getBoundingClientRect().top;
-  if (!reduced.matches && y === $("header").offsetHeight && chapter === 0) {
-    portal.style.translate = "0 " + Math.max(0, 0.22 - position) * -80 + "px";
-  } else portal.style.translate = "";
-  const t = clamp(($("header").offsetHeight - y) / stage.offsetHeight);
-  const active =
-    end &&
-    !modal.open &&
-    !reduced.matches &&
-    chapter === 3 &&
-    t > 0 &&
-    t < 1 &&
-    span() > 0;
-  flight.hidden = !active;
-  start.style.visibility = active ? "hidden" : "";
-  if (end) end.style.visibility = active ? "hidden" : "";
-  if (!active) return;
-  const a = start.getBoundingClientRect(),
-    b = end.getBoundingClientRect();
-  flight.style.borderRadius = 14 + 8 * ease(t) + "px";
-  for (const k of ["top", "left", "width", "height"])
-    flight.style[k] = a[k] + (b[k] - a[k]) * ease(t) + "px";
-}
 $(".faces").onclick = (e) =>
   e.currentTarget.setAttribute(
     "aria-pressed",
@@ -669,7 +690,7 @@ function update() {
     story(
       4 * clamp(($("header").offsetHeight - rect.top) / Math.max(1, span())),
     );
-  land();
+
   const progress =
     scrollY / (document.documentElement.scrollHeight - innerHeight);
   $("#progress").style.transform = "scaleX(" + progress + ")";
@@ -686,7 +707,6 @@ function resize() {
   $(".hint").firstChild.textContent = mobile.matches
     ? "اسحب على الصورة"
     : "حرّك المؤشر هنا";
-  render();
   update();
 }
 story(0);

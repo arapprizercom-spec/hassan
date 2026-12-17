@@ -13,7 +13,7 @@
     name="description"
     content="تصاميم حسن للسوشيال ميديا وتجارب الصور والذكاء الاصطناعي"
   />
-  <link rel="stylesheet" href="style.css?v=5" />
+  <link rel="stylesheet" href="style.css?v=6" />
   <svg style="position: absolute; width: 0; height: 0">
     <symbol id="glasses" viewBox="0 0 64 28">
       <path
@@ -113,10 +113,17 @@
           <span>من نظرة إلى منشور</span><a href="#works">تخطَّ إلى المعرض ↓</a>
         </div>
         <div id="world">
+          <div class="tunnel" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span
+            ><span></span><span></span>
+          </div>
           <div id="portal">
             <svg><use href="#glasses" /></svg>
           </div>
           <div class="frame">
+            <div class="device">
+              <span dir="ltr">@js58_</span><small>♡　 ◯　 ↗</small>
+            </div>
             <div class="print">
               <img src="art1.webp" alt="شخصية تلفزيون تحمل كاميرا" /><b
                 >كيف تكتب<br />وصف صورة؟</b
@@ -124,7 +131,7 @@
             </div>
           </div>
           <div class="orbit">
-            <img src="art0.webp" alt="" /><img src="art2.webp" alt="" /><img
+            <img src="art5.webp" alt="" /><img src="art4.webp" alt="" /><img
               src="art3.webp"
               alt=""
             />
@@ -136,7 +143,7 @@
           <p></p>
           <div id="choices"></div>
         </div>
-        <button id="expand" class="pill dark">عيش الرحلة كاملة ↓</button>
+
         <div class="rail bottom">
           <button id="prev">→ السابق</button>
           <div id="steps"></div>
@@ -156,9 +163,9 @@
         </div>
         <div id="gallery" aria-label="معرض الأعمال"></div>
         <div class="deckbar">
-          <div id="thumbs" hidden></div>
-          <div class="controls" id="slides">
-            <button aria-label="السابق">→</button><output></output
+          <button id="pause">إيقاف الحركة Ⅱ</button>
+          <div id="slides">
+            <button aria-label="السابق">→</button
             ><button aria-label="التالي">←</button>
           </div>
         </div>
@@ -252,7 +259,9 @@
       <div class="social">
         <a href="https://www.instagram.com/js58_/"
           >إنستغرام <b dir="ltr">@js58_</b> ←</a
-        ><button id="copy">نسخ المعرّف</button><small>حسن من زاويتين ✳</small>
+        ><a href="https://www.instagram.com/iqitg/"
+          >المحتوى التقني <b dir="ltr">@iqitg</b> ←</a
+        ><small>حسن من زاويتين ✳</small>
       </div>
     </footer>
   </main>
@@ -274,5 +283,5 @@
       <button id="return" type="button">ارجع للعمل</button>
     </form>
   </dialog>
-  <script src="app.js?v=5" defer></script>
+  <script src="app.js?v=6" defer></script>
 </html>
