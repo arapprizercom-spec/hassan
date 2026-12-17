@@ -13,7 +13,7 @@
     name="description"
     content="تصاميم حسن للسوشيال ميديا وتجارب الصور والذكاء الاصطناعي"
   />
-  <link rel="stylesheet" href="style.css?v=4" />
+  <link rel="stylesheet" href="style.css?v=5" />
   <svg style="position: absolute; width: 0; height: 0">
     <symbol id="glasses" viewBox="0 0 64 28">
       <path
@@ -145,17 +145,23 @@
       </div>
     </section>
     <section id="works">
-      <h2>مختارات بصرية <strong>✳</strong></h2>
-      <p>مشاريع شخصية وتجارب تصميم بصور مولّدة</p>
-      <div class="tools">
-        <div id="filters"></div>
-        <button id="mode">عرض منزلق</button>
-      </div>
-      <div id="gallery"></div>
-      <div id="thumbs" hidden></div>
-      <div class="controls" id="slides">
-        <button aria-label="السابق">→</button><output></output
-        ><button aria-label="التالي">←</button>
+      <div class="showcase">
+        <div class="collection">
+          <h2>مختارات بصرية <strong>✳</strong></h2>
+          <p>مشاريع شخصية وتجارب تصميم بصور مولّدة</p>
+          <div class="tools">
+            <div id="filters"></div>
+            <a href="#services">تخطَّ المعرض ↓</a>
+          </div>
+        </div>
+        <div id="gallery" aria-label="معرض الأعمال"></div>
+        <div class="deckbar">
+          <div id="thumbs" hidden></div>
+          <div class="controls" id="slides">
+            <button aria-label="السابق">→</button><output></output
+            ><button aria-label="التالي">←</button>
+          </div>
+        </div>
       </div>
     </section>
     <section id="services">
@@ -203,7 +209,9 @@
       </div>
     </section>
     <section id="about">
-      <div class="avatar"></div>
+      <button class="faces" aria-pressed="false" aria-label="تبديل زاوية حسن">
+        <span></span><span></span><b>بدّل الزاوية ↔</b>
+      </button>
       <div>
         <h2>حسن من زاويتين</h2>
         <p>
@@ -211,17 +219,17 @@
           أشاركها على إنستغرام. وإذا تحب التقنية، تلقاني على
           <a dir="ltr" href="https://www.instagram.com/iqitg/">@iqitg</a>
         </p>
-        <details open>
+        <details name="angle" open>
           <summary>التصميم للسوشيال ميديا</summary>
           أبدأ بالسؤال اللي أريد القارئ يوقف عنده. بعدها أختار عنصر واحد يوصّل
           الفكرة حتى لو شفت الغلاف بحجم صغير.
         </details>
-        <details>
+        <details name="angle">
           <summary>تجارب الذكاء الاصطناعي</summary>
           أغيّر تفصيل واحد بكل تجربة، مرّة اتجاه الضوء ومرّة زاوية الكاميرا، وأقارن
           النتائج حتى أعرف شنو فرّق باللقطة.
         </details>
-        <details>
+        <details name="angle">
           <summary>صناعة المحتوى</summary>
           أحوّل التجربة إلى خطوات قصيرة، من الوصف الأول إلى الصورة النهائية، حتى
           تگدر تجرّبها بطريقتك.
@@ -229,18 +237,25 @@
         <a class="pill" href="#journey">أعد الرحلة ↑</a>
       </div>
     </section>
+    <footer id="contact">
+      <div class="endmark">
+        <a href="#home" class="logo"
+          ><svg><use href="#glasses" /></svg>حسن</a
+        ><a href="#home">ارجع للبداية ↑</a>
+      </div>
+      <div class="invitation">
+        <h2>عندك فكرة؟<br /><em>خلّينا نحچي</em></h2>
+        <button data-order="مشروع جديد">
+          جهّز طلبك <svg><use href="#arrow" /></svg>
+        </button>
+      </div>
+      <div class="social">
+        <a href="https://www.instagram.com/js58_/"
+          >إنستغرام <b dir="ltr">@js58_</b> ←</a
+        ><button id="copy">نسخ المعرّف</button><small>حسن من زاويتين ✳</small>
+      </div>
+    </footer>
   </main>
-  <footer id="contact">
-    <svg><use href="#glasses" /></svg>
-    <h2>عندك فكرة؟ خلّينا نحچي</h2>
-    <div class="actions">
-      <a class="pill" href="https://www.instagram.com/js58_/"
-        >تواصل على إنستغرام ←</a
-      ><button id="copy">نسخ المعرّف</button
-      ><button data-order="مشروع جديد">جهّز طلبك</button
-      ><a href="#home">من البداية ↑</a>
-    </div>
-  </footer>
   <dialog>
     <button id="close" aria-label="إغلاق">×</button>
     <article></article>
@@ -259,5 +274,5 @@
       <button id="return" type="button">ارجع للعمل</button>
     </form>
   </dialog>
-  <script src="app.js?v=4" defer></script>
+  <script src="app.js?v=5" defer></script>
 </html>

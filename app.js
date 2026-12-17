@@ -195,61 +195,105 @@ const projects = [
 ];
 const gallery = $("#gallery"),
   slides = $("#slides"),
-  mode = $("#mode"),
+  works = $("#works"),
   modal = $("dialog");
 let list = projects,
-  index = 0,
-  grid = true;
+  index = 0;
+let drag = null;
 function render() {
-  const count = grid
-    ? list.length
-    : list.length === 2
-      ? 1
-      : Math.min(3, list.length);
-  gallery.classList.toggle("grid", grid);
-  gallery.innerHTML = Array.from({ length: count }, (_, n) => {
-    const [slug, title, category, , img] =
-      list[
-        (index + n - (count === 3 && !grid ? 1 : 0) + list.length) % list.length
-      ];
-    return (
-      '<a href="#work/' +
-      slug +
-      '"><div class="poster"><img src="art' +
-      img +
-      '.webp" alt=""><b>' +
-      ["فَشّة", "وصف صورة؟", "فكرة تطير", "مو كل ترند"][img] +
-      "</b><span>0" +
-      (projects.findIndex((p) => p[0] === slug) + 1) +
-      " / 04</span></div>" +
-      title +
-      " ←<small>" +
-      category +
-      "</small></a>"
-    );
-  }).join("");
-  requestAnimationFrame(land);
-  slides.hidden = grid || list.length === 1;
+  works.style.setProperty("--slides", list.length - 1);
+  gallery.innerHTML = list
+    .map(([slug, title, category, , img]) => {
+      return (
+        '<a href="#work/' +
+        slug +
+        '"><div class="poster"><img src="art' +
+        img +
+        '.webp" alt=""><b>' +
+        ["فَشّة", "وصف صورة؟", "فكرة تطير", "مو كل ترند"][img] +
+        "</b><span>0" +
+        (projects.findIndex((p) => p[0] === slug) + 1) +
+        " / 04</span></div>" +
+        title +
+        " ←<small>" +
+        category +
+        "</small></a>"
+      );
+    })
+    .join("");
+  slides.hidden = list.length === 1;
   const thumbs = $("#thumbs");
   thumbs.hidden = slides.hidden;
   thumbs.replaceChildren();
-  if (!slides.hidden)
-    list.forEach(([slug, title, , , img], i) => {
-      const b = document.createElement("button");
-      b.setAttribute("aria-label", title);
-      b.setAttribute("aria-pressed", i === index);
-      b.style.backgroundImage = "url(art" + img + ".webp)";
-      b.onclick = () => {
-        if (index !== i) {
-          shift(i - index);
-          $("#thumbs").children[i].focus({ preventScroll: true });
-        }
-      };
-      thumbs.append(b);
-    });
-  slides.firstElementChild.disabled = list.length === 2 && index === 0;
-  slides.lastElementChild.disabled = list.length === 2 && index === 1;
-  $("#slides output").textContent = index + 1 + " / " + list.length;
+  list.forEach(([, title, , , img], i) => {
+    const b = document.createElement("button");
+    b.ariaLabel = title;
+    b.style.backgroundImage = "url(art" + img + ".webp)";
+    b.onclick = () => selectCard(i);
+    thumbs.append(b);
+  });
+  layoutCards(index);
+}
+function layoutCards(pos) {
+  const max = list.length - 1;
+  pos = Math.min(max, Math.max(0, pos));
+  index = Math.round(pos);
+  Array.from(gallery.children).forEach((card, i) => {
+    const delta = pos - i,
+      distance = Math.min(1, Math.abs(delta));
+    card.style.transform =
+      "translateX(" +
+      delta * 107 +
+      "%) translateY(" +
+      distance * 5 +
+      "%) rotate(" +
+      delta * 5 +
+      "deg) scale(" +
+      (1 - distance * 0.14) +
+      ")";
+    card.style.opacity = 1 - distance * 0.32;
+    card.tabIndex = i === index ? 0 : -1;
+    $("#thumbs").children[i].setAttribute("aria-pressed", i === index);
+  });
+  slides.firstElementChild.disabled = index === 0;
+  slides.lastElementChild.disabled = index === max;
+  $("#slides output").textContent = "0" + (index + 1) + " / 0" + list.length;
+}
+function deckSpan() {
+  return works.offsetHeight - $(".showcase").offsetHeight;
+}
+for (const id of ["about", "services"]) {
+  const anchor = document.createElement("div");
+  $("#" + id).before(anchor);
+  document.querySelectorAll('a[href="#' + id + '"]').forEach((link) =>
+    link.addEventListener("click", (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      history.pushState(null, "", "#" + id);
+      anchor.scrollIntoView();
+    }),
+  );
+}
+function syncDeck() {
+  if (drag || !deckSpan()) return;
+  const v =
+    ($("header").offsetHeight - works.getBoundingClientRect().top) / deckSpan();
+  layoutCards((v * 1.12 - 0.06) * (list.length - 1));
+}
+function selectCard(i) {
+  const max = list.length - 1;
+  i = Math.min(max, Math.max(0, i));
+  if (!deckSpan() || !max) {
+    layoutCards(i);
+    return;
+  }
+  scrollTo({
+    top:
+      works.offsetTop -
+      $("header").offsetHeight +
+      (deckSpan() * (i / max + 0.06)) / 1.12,
+    behavior: "smooth",
+  });
 }
 for (const name of new Set(["الكل", ...projects.map((p) => p[2])])) {
   const b = document.createElement("button");
@@ -257,66 +301,54 @@ for (const name of new Set(["الكل", ...projects.map((p) => p[2])])) {
   b.onclick = () => {
     $("#filters .selected")?.classList.remove("selected");
     b.className = "selected";
+    const keep =
+      works.getBoundingClientRect().top <= $("header").offsetHeight + 1;
     list = projects.filter((p) => name === "الكل" || p[2] === name);
     index = 0;
     render();
+    if (keep) works.scrollIntoView({ behavior: "instant" });
   };
   $("#filters").append(b);
 }
 $("#filters button").click();
-mode.onclick = () => {
-  grid = !grid;
-  index = 0;
-  mode.textContent = grid ? "عرض منزلق" : "عرض شبكي";
-  render();
-};
-
-function shift(n) {
-  if (slides.hidden || (list.length === 2 && (index + n < 0 || index + n >= 2)))
-    return;
-  index = (index + n + list.length) % list.length;
-  render();
-  if (!reduced.matches)
-    for (const card of gallery.children)
-      card.animate(
-        [
-          { translate: -Math.sign(n) * 85 + "%", opacity: 0.38 },
-          { translate: "0%", opacity: 1 },
-        ],
-        { duration: 460, easing: "cubic-bezier(.22,1,.36,1)" },
-      );
-}
+const shift = (n) => selectCard(index + n);
 slides.firstElementChild.onclick = () => shift(-1);
 slides.lastElementChild.onclick = () => shift(1);
-let origin;
 gallery.onpointerdown = (e) => {
-  if (!slides.hidden) origin = { x: e.clientX, t: e.timeStamp };
+  drag = { x: e.clientX, i: index };
 };
 gallery.onpointermove = (e) => {
-  if (!origin) return;
-  const dx = e.clientX - origin.x;
-  if (Math.abs(dx) > 8) {
+  if (!drag) return;
+  const d = e.clientX - drag.x;
+  if (Math.abs(d) > 8 || drag.moved) {
+    drag.moved = true;
     gallery.setPointerCapture(e.pointerId);
-    for (const card of gallery.children) card.style.translate = dx + "px";
+    layoutCards(drag.i + d / gallery.firstElementChild.offsetWidth);
   }
 };
 gallery.onpointercancel = () => {
-  origin = null;
-  for (const card of gallery.children) card.style.translate = "";
+  drag = null;
+  syncDeck();
 };
 gallery.onpointerup = (e) => {
-  if (!origin) return;
-  const dx = e.clientX - origin.x,
-    dt = e.timeStamp - origin.t;
-  gallery.onpointercancel();
-  if (Math.abs(dx) <= 8) return;
-  gallery.onclick = (e) => e.preventDefault();
-  setTimeout(() => (gallery.onclick = null), 320);
-  if (
-    Math.abs(dx) > gallery.firstElementChild.offsetWidth * 0.2 ||
-    Math.abs(dx) / dt > 0.5
-  )
-    shift(Math.sign(dx));
+  if (!drag) return;
+  const { x, i, moved } = drag;
+  drag = null;
+  if (!moved) return;
+  const d = e.clientX - x;
+  const target = Math.min(
+    list.length - 1,
+    Math.max(0, i + (Math.abs(d) > 35 ? Math.sign(d) : 0)),
+  );
+  layoutCards(target);
+  if (deckSpan() && list.length > 1)
+    scrollTo({
+      top:
+        works.offsetTop -
+        $("header").offsetHeight +
+        (deckSpan() * (target / (list.length - 1) + 0.06)) / 1.12,
+      behavior: "instant",
+    });
 };
 gallery.ondragstart = (e) => e.preventDefault();
 $("#works").onkeydown = (e) => {
@@ -440,7 +472,7 @@ const span = () => journey.offsetHeight - stage.offsetHeight;
 function go(n) {
   if (n === 4) {
     $("#filters button").click();
-    if (grid) mode.click();
+
     $("#works").scrollIntoView();
     return;
   }
@@ -604,7 +636,23 @@ function land() {
   for (const k of ["top", "left", "width", "height"])
     flight.style[k] = a[k] + (b[k] - a[k]) * ease(t) + "px";
 }
+$(".faces").onclick = (e) =>
+  e.currentTarget.setAttribute(
+    "aria-pressed",
+    e.currentTarget.getAttribute("aria-pressed") !== "true",
+  );
 function update() {
+  syncDeck();
+  for (const panel of document.querySelectorAll("#services,#lab,#about")) {
+    const y = panel.nextElementSibling.getBoundingClientRect().top;
+    panel.style.setProperty(
+      "--under",
+      reduced.matches ? 0 : clamp((innerHeight - y) / innerHeight),
+    );
+    panel.style.top =
+      Math.min($("header").offsetHeight, innerHeight - panel.offsetHeight) +
+      "px";
+  }
   if (!reduced.matches && scrollY < innerHeight * 1.5) {
     const v = clamp(scrollY / innerHeight);
     $(".badge").style.rotate = v * 190 + "deg";
@@ -685,5 +733,5 @@ const reveal = new IntersectionObserver((entries) =>
   }),
 );
 document
-  .querySelectorAll("#works h2,#lab>div,#about>div,footer h2")
+  .querySelectorAll("#works h2,#lab>div,#about>div")
   .forEach((el) => reveal.observe(el));

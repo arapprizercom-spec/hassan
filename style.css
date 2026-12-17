@@ -1614,3 +1614,352 @@ body:has(dialog[open]) {
     }
   }
 }
+:root {
+  --head: 84px;
+  --curve: clamp(24px, 4vw, 68px);
+}
+#works {
+  padding: 0;
+  height: calc(100svh - var(--head) + var(--slides) * 75svh);
+  position: relative;
+  background: var(--paper);
+}
+.showcase {
+  position: sticky;
+  top: var(--head);
+  height: calc(100svh - var(--head));
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  overflow: clip;
+  padding: 3svh 0;
+}
+.collection,
+.deckbar {
+  margin-inline: var(--pad);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.collection {
+  display: grid;
+  grid-template-columns: 1fr auto;
+}
+#works h2 {
+  font-size: min(4vw, 6vh);
+  margin: 0;
+}
+#works .tools {
+  grid-area: 1/2/3;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin: 0;
+  font-size: 14px;
+}
+#works #gallery {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: clip;
+  padding: 0;
+  min-height: 0;
+  container-type: size;
+}
+#works #gallery a {
+  position: absolute;
+  width: min(39vw, 68cqh);
+  text-align: center;
+  overflow: visible;
+  transition: none;
+  will-change: transform;
+  line-height: 1.45;
+  font-size: clamp(15px, 2.9cqh, 24px);
+}
+#works #gallery .poster {
+  margin-bottom: 1.6cqh;
+  box-shadow: 0 12px 26px #19112b22;
+}
+#works #gallery .poster img {
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+#works #gallery .poster b {
+  font-size: min(4vw, 7cqh);
+}
+#works #gallery a small {
+  margin: 4px 0;
+  font-size: clamp(12px, 2.1cqh, 16px);
+}
+#works #thumbs,
+#works #slides {
+  margin: 0;
+}
+#works #thumbs button {
+  width: clamp(32px, 5svh, 54px);
+  height: clamp(32px, 5svh, 54px);
+}
+#works output {
+  direction: ltr;
+  font: 600 16px monospace;
+}
+#slides button {
+  border-radius: 100%;
+  font: 24px Arial;
+  width: 50px;
+  height: 50px;
+  padding: 0;
+}
+#services,
+#lab,
+#about,
+#contact {
+  position: sticky;
+  top: var(--head);
+  border-radius: var(--curve) var(--curve) 0 0;
+  box-shadow: 0 -14px 42px #14151117;
+  transform: scale(calc(1 - var(--under, 0) * 0.055));
+  transform-origin: 50% 0;
+  filter: brightness(calc(1 - var(--under, 0) * 0.2));
+  min-height: calc(100svh - var(--head));
+  padding: clamp(48px, 7svh, 110px) var(--pad);
+}
+#services {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+#lab {
+  background: var(--sun);
+}
+#about {
+  background: #eae3fb;
+}
+.faces {
+  position: relative;
+  width: 36vw;
+  height: 38vw;
+  flex: none;
+}
+.faces span {
+  position: absolute;
+  inset: 7% 9% 9%;
+  border: 8px solid white;
+  background: url(portrait.webp) left center/200% 100%;
+  box-shadow: 0 14px 30px #2e104829;
+  border-radius: 9%;
+  transform: translate(10%, -6%) rotate(10deg);
+  transition: 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.faces span + span {
+  background-position: right;
+  transform: translate(-10%, 7%) rotate(-9deg);
+}
+.faces[aria-pressed="true"] span:first-child {
+  transform: translate(9%, 6%) rotate(6deg);
+  z-index: 1;
+}
+.faces[aria-pressed="true"] span + span {
+  transform: translate(-12%, -7%) rotate(-14deg);
+}
+.faces:hover span + span {
+  translate: -5% 0;
+}
+.faces b {
+  position: absolute;
+  z-index: 2;
+  bottom: 3%;
+  left: 30%;
+  background: var(--sun);
+  border-radius: 50px;
+  padding: 14px 24px;
+}
+#contact {
+  position: relative;
+  top: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6vh;
+  min-height: calc(100svh - var(--head));
+  background: #151512;
+  color: var(--paper);
+}
+.endmark,
+.invitation,
+.social {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.endmark .logo {
+  color: var(--sun);
+}
+.endmark .logo svg {
+  --paper: #141511;
+}
+.invitation h2 {
+  font-size: min(8.4vw, 14vh);
+  line-height: 1.25;
+  margin: 0;
+}
+.invitation em {
+  color: var(--sun);
+}
+.invitation em:after {
+  display: none;
+}
+.invitation button {
+  border-radius: 50%;
+  background: var(--sun);
+  color: var(--ink);
+  width: min(21vw, 31vh);
+  aspect-ratio: 1;
+  font-size: 2vw;
+  font-weight: 800;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+  transform: rotate(-10deg);
+  transition: 0.4s;
+}
+.invitation svg {
+  width: 4vw;
+  height: 4vw;
+}
+.invitation button:hover {
+  transform: rotate(0) scale(1.06);
+  background: #c3df75;
+}
+.social {
+  border-top: 1px solid #ffffff50;
+  padding-top: 28px;
+}
+.social button {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.social small {
+  margin-right: auto;
+}
+@media (max-width: 850px) {
+  :root {
+    --head: 70px;
+  }
+  .collection {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  #works h2 {
+    font-size: clamp(24px, 7vw, 36px);
+  }
+  #works p {
+    font-size: 13px;
+  }
+  #works .tools {
+    flex-direction: row;
+    gap: 12px;
+    font-size: 11px;
+  }
+  #works #filters button {
+    font-size: 11px;
+    padding: 6px 9px;
+  }
+  #works #gallery a {
+    width: min(74vw, 70cqh);
+  }
+  #works #gallery .poster b {
+    font-size: clamp(20px, 7vw, 36px);
+  }
+  .deckbar {
+    flex-direction: column;
+    gap: 14px;
+  }
+  #works #slides {
+    gap: 30px;
+  }
+  #lab {
+    justify-content: center;
+  }
+  .faces {
+    width: min(70vw, 380px);
+    height: min(74vw, 400px);
+  }
+  .faces b {
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+  #about h2 {
+    margin-top: 20px;
+  }
+  #contact {
+    min-height: calc(100svh - var(--head));
+  }
+  .invitation {
+    flex-direction: column;
+    align-items: start;
+  }
+  .invitation h2 {
+    font-size: 13vw;
+  }
+  .invitation button {
+    width: auto;
+    border-radius: 60px;
+    padding: 16px 26px;
+    display: flex;
+    aspect-ratio: auto;
+    font-size: 18px;
+    transform: none;
+  }
+  .invitation svg {
+    width: 22px;
+    height: 22px;
+  }
+  .social {
+    flex-wrap: wrap;
+    font-size: 14px;
+    gap: 18px;
+  }
+  .social small {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce), (max-height: 540px) {
+  #works,
+  .showcase {
+    height: max(610px, calc(100svh - var(--head)));
+  }
+  .showcase,
+  #services,
+  #lab,
+  #about {
+    position: relative;
+    top: auto !important;
+    transform: none;
+    filter: none;
+  }
+}
+#contact .invitation h2 {
+  opacity: 1;
+}
+#works #gallery a:focus-visible {
+  outline-offset: 3px;
+}
+@media (max-width: 850px) {
+  #contact .invitation {
+    align-items: center;
+    text-align: center;
+  }
+  #contact .social {
+    justify-content: center;
+  }
+  #contact .social small {
+    text-align: center;
+  }
+  #contact .invitation h2 {
+    font-size: 12vw;
+  }
+}
