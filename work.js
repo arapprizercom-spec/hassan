@@ -5,6 +5,51 @@ const [slug, title, category, desc, img] = project;
 const [tone, word, caption] = labels[img];
 const index = projects.indexOf(project);
 document.title = title + " | حسن من زاويتين";
+const description = goals[img] + " " + desc;
+for (const [k, v] of Object.entries({
+  description,
+  "og:title": document.title,
+  "og:description": description,
+  "og:url": "https://js.msbx.me/project/" + slug + "/",
+  "og:image": "https://js.msbx.me/art" + img + ".webp",
+  "twitter:card": "summary_large_image",
+  "twitter:title": document.title,
+  "twitter:description": description,
+  "twitter:image": "https://js.msbx.me/art" + img + ".webp",
+})) {
+  let m = document.head.querySelector(
+    'meta[name="' + k + '"],meta[property="' + k + '"]',
+  );
+  if (!m) {
+    m = document.createElement("meta");
+    m.setAttribute(k.startsWith("og:") ? "property" : "name", k);
+    document.head.append(m);
+  }
+  m.content = v;
+}
+let c = document.createElement("link");
+c.rel = "canonical";
+c.href = "https://js.msbx.me/project/" + slug + "/";
+document.head.append(c);
+let ld = document.createElement("script");
+ld.type = "application/ld+json";
+ld.textContent = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  name: title,
+  description: description,
+  image: "https://js.msbx.me/art" + img + ".webp",
+  url: c.href,
+  inLanguage: "ar",
+  creator: { "@type": "Person", name: "حسن", url: "https://js.msbx.me/" },
+});
+document.head.append(ld);
+if (location.pathname === "/work.html") {
+  history.replaceState(null, "", "/project/" + slug + "/");
+}
+
+if (location.pathname === "/work.html")
+  history.replaceState(null, "", "/project/" + slug + "/");
 document.body.style.setProperty("--tone", tone);
 function sprite(el, i) {
   el.style.backgroundPosition =
@@ -16,6 +61,7 @@ $(".word").textContent = word;
 $(".heading small").textContent = category + "　/　مشروع شخصي بصور مولّدة";
 $("h1").textContent = title;
 for (const el of document.images) {
+  el.decoding = "async";
   el.src = "art" + img + ".webp";
   el.alt = caption;
 }
@@ -92,9 +138,9 @@ $("input").addEventListener(
 $("textarea").value =
   "هلا حسن، عجبني أسلوب «" +
   title +
-  "»\n" +
+  "»\\n" +
   location.href.split("#")[0] +
-  "\nمشروعي: …\nالمنصّة وعدد التصاميم: …\nالموعد المطلوب: …";
+  "\\nمشروعي: …\\nالمنصّة وعدد التصاميم: …\\nالموعد المطلوب: …";
 $("#copy").onclick = async () => {
   try {
     await navigator.clipboard.writeText($("textarea").value);

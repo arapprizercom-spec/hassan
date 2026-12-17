@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /UX-REVIEW.md
+Disallow: /work.html
+Sitemap: https://js.msbx.me/sitemap.xml

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<url><loc>https://js.msbx.me/</loc><priority>1.0</priority><image:image><image:loc>https://js.msbx.me/portrait.webp</image:loc><image:title>حسن من زاويتين</image:title></image:image></url>
+<url><loc>https://js.msbx.me/#works</loc><priority>0.8</priority></url>
+<url><loc>https://js.msbx.me/#services</loc><priority>0.8</priority></url>
+<url><loc>https://js.msbx.me/project/photo/</loc><priority>0.7</priority><image:image><image:loc>https://js.msbx.me/art0.webp</image:loc><image:title>وصف صورة</image:title></image:image></url>
+<url><loc>https://js.msbx.me/project/product/</loc><priority>0.7</priority><image:image><image:loc>https://js.msbx.me/art1.webp</image:loc><image:title>دفعة انتعاش</image:title></image:image></url>
+<url><loc>https://js.msbx.me/project/trends/</loc><priority>0.7</priority><image:image><image:loc>https://js.msbx.me/art2.webp</image:loc><image:title>ترند التصميم</image:title></image:image></url>
+<url><loc>https://js.msbx.me/project/social/</loc><priority>0.7</priority><image:image><image:loc>https://js.msbx.me/art3.webp</image:loc><image:title>تصاميم اجتماعية</image:title></image:image></url>
+<url><loc>https://js.msbx.me/project/stride/</loc><priority>0.7</priority><image:image><image:loc>https://js.msbx.me/art4.webp</image:loc><image:title>خطوة أسرع</image:title></image:image></url>
+<url><loc>https://js.msbx.me/project/pistachio/</loc><priority>0.7</priority><image:image><image:loc>https://js.msbx.me/art5.webp</image:loc><image:title>فستق يذوب</image:title></image:image></url>
+<url><loc>https://js.msbx.me/project/sound/</loc><priority>0.7</priority><image:image><image:loc>https://js.msbx.me/art6.webp</image:loc><image:title>نبض المعدن</image:title></image:image></url>
+<url><loc>https://js.msbx.me/project/amber/</loc><priority>0.7</priority><image:image><image:loc>https://js.msbx.me/art7.webp</image:loc><image:title>ظل العنبر</image:title></image:image></url>
+</urlset>
