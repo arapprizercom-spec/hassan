@@ -13,7 +13,7 @@
     name="description"
     content="تصاميم حسن للسوشيال ميديا وتجارب الصور والذكاء الاصطناعي"
   />
-  <link rel="stylesheet" href="style.css?v=3" />
+  <link rel="stylesheet" href="style.css?v=4" />
   <svg style="position: absolute; width: 0; height: 0">
     <symbol id="glasses" viewBox="0 0 64 28">
       <path
@@ -38,7 +38,7 @@
     >
     <nav>
       <a href="#home">الرئيسية</a><a href="#journey">الرحلة</a
-      ><a href="#works">أعمالي</a><a href="#lab">المختبر</a
+      ><a href="#works">أعمالي</a><a href="#services">خدماتي</a
       ><a href="#about">عنّي</a>
     </nav>
     <a class="pill" href="#contact"
@@ -50,11 +50,11 @@
       <div class="intro">
         <div class="hello"><i></i> أهلًا، أنا حسن <b dir="ltr">@js58_</b></div>
         <h1>مصمّم<span class="rays"></span><br />وصانع <em>محتوى</em></h1>
-        <p>أصمّم للسوشيال ميديا وأشارك تجاربي مع الصور والذكاء الاصطناعي.</p>
+        <p>أصمّم منشورات وحملات لمنتجك، من أول فكرة إلى صور جاهزة للنشر.</p>
       </div>
       <div class="actions">
         <a class="pill dark" href="#works"
-          >شوف أعمالي <svg><use href="#arrow" /></svg></a
+          >استكشف الأعمال <svg><use href="#arrow" /></svg></a
         ><button class="start">ابدأ الرحلة <span>↓</span></button>
       </div>
       <button
@@ -88,10 +88,25 @@
       </button>
     </div>
 
-    <a class="strip" href="#work/photo"
-      ><img src="art1.webp" alt="" /> من المعرض <b>كيف تكتب وصف صورة؟</b> ←
-      <small dir="ltr">01 / 04</small></a
-    >
+    <section id="feature">
+      <div>
+        <small>مشروع شخصي　 /　 حملة منتج</small>
+        <h2>دفعة <br />انتعاش<span>✳</span></h2>
+        <p>
+          شلون نخلّي البرودة تنحسّ من صورة؟ تجربة إعلانية بالبرتقالي، من لقطة
+          المنتج إلى غلاف المنشور والستوري.
+        </p>
+        <a class="pill dark" href="#work/product">شوف الحملة ←</a>
+      </div>
+      <a
+        class="campaign"
+        href="#work/product"
+        aria-label="افتح حملة دفعة انتعاش"
+      >
+        <img src="art0.webp" alt="مشروب برتقال وسط رذاذ الماء" /><b>فَشّة</b
+        ><i>بارد<br />للآخر!</i></a
+      >
+    </section>
     <section id="journey">
       <div class="stage">
         <div class="rail">
@@ -121,6 +136,7 @@
           <p></p>
           <div id="choices"></div>
         </div>
+        <button id="expand" class="pill dark">عيش الرحلة كاملة ↓</button>
         <div class="rail bottom">
           <button id="prev">→ السابق</button>
           <div id="steps"></div>
@@ -129,17 +145,39 @@
       </div>
     </section>
     <section id="works">
-      <h2>أعمال مختارة <strong>✳</strong></h2>
-      <p>أغلفة تجريبية مولّدة بانتظار التصاميم الأصلية</p>
+      <h2>مختارات بصرية <strong>✳</strong></h2>
+      <p>مشاريع شخصية وتجارب تصميم بصور مولّدة</p>
       <div class="tools">
         <div id="filters"></div>
         <button id="mode">عرض منزلق</button>
       </div>
       <div id="gallery"></div>
+      <div id="thumbs" hidden></div>
       <div class="controls" id="slides">
         <button aria-label="السابق">→</button><output></output
         ><button aria-label="التالي">←</button>
       </div>
+    </section>
+    <section id="services">
+      <h2>شنو نقدر نسوي سوية؟</h2>
+      <div class="offers">
+        <button data-order="حملة إطلاق">
+          <small>01 / حملة إطلاق</small><b>قدّم منتجك</b>صورة رئيسية وإصدارات
+          للمنشور والستوري، بألوان هويتك.<span>اطلب حملة ←</span>
+        </button>
+        <button data-order="سلسلة منشورات">
+          <small>02 / سوشيال ميديا</small><b>وحّد شكل حسابك</b>أغلفة وقوالب
+          لسلسلة منشورات، مع ترتيب النصوص والصور.<span>اطلب سلسلة ←</span>
+        </button>
+        <button data-order="صورة إعلانية">
+          <small>03 / معالجة صور</small><b>غيّر المشهد</b>تركيب المنتج في مشهد
+          جديد وضبط الإضاءة والألوان.<span>اطلب صورة ←</span>
+        </button>
+      </div>
+      <p>
+        نبدأ بصور المنتج والهدف والمنصّة. نتفق على العدد والسعر والموعد، نراجع
+        اتجاهًا بصريًا، وبعد موافقتك تستلم الصور بالمقاسات المتفق عليها.
+      </p>
     </section>
     <section id="lab">
       <div>
@@ -199,13 +237,27 @@
       <a class="pill" href="https://www.instagram.com/js58_/"
         >تواصل على إنستغرام ←</a
       ><button id="copy">نسخ المعرّف</button
-      ><a href="https://www.instagram.com/iqitg/">المحتوى التقني</a
+      ><button data-order="مشروع جديد">جهّز طلبك</button
       ><a href="#home">من البداية ↑</a>
     </div>
   </footer>
   <dialog>
     <button id="close" aria-label="إغلاق">×</button>
     <article></article>
+    <form hidden id="brief">
+      <h2>احچيلي عن مشروعك</h2>
+      <label>رسالتك لحسن، عدّلها قبل النسخ<textarea rows="7"></textarea></label>
+      <button class="pill dark" type="submit">انسخ الرسالة</button
+      ><output aria-live="polite"></output>
+      <a
+        class="pill"
+        href="https://www.instagram.com/js58_/"
+        target="_blank"
+        rel="noopener"
+        >افتح إنستغرام والصقها ←</a
+      >
+      <button id="return" type="button">ارجع للعمل</button>
+    </form>
   </dialog>
-  <script src="app.js?v=3" defer></script>
+  <script src="app.js?v=4" defer></script>
 </html>

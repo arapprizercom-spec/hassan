@@ -173,15 +173,15 @@ const projects = [
   ],
   [
     "product",
-    "تصوير المنتجات بالذكاء الاصطناعي",
-    "ذكاء اصطناعي",
+    "دفعة انتعاش",
+    "تصميم",
     "لون واحد يجمع العبوة والفاكهة، وقطرات الماء تعطي اللقطة إحساس البرودة والحركة.",
     0,
   ],
   [
     "trends",
     "مو كل ترند لازم تستخدمه",
-    "محتوى تصميم",
+    "ذكاء اصطناعي",
     "هل يخدم الترند الرسالة؟ جرّب تقارن بين صورة كلاسيكية وتفصيل عصري يغيّر معناها.",
     3,
   ],
@@ -215,16 +215,38 @@ function render() {
     return (
       '<a href="#work/' +
       slug +
-      '"><img src="art' +
+      '"><div class="poster"><img src="art' +
       img +
-      '.webp" alt="">' +
+      '.webp" alt=""><b>' +
+      ["فَشّة", "وصف صورة؟", "فكرة تطير", "مو كل ترند"][img] +
+      "</b><span>0" +
+      (projects.findIndex((p) => p[0] === slug) + 1) +
+      " / 04</span></div>" +
       title +
       " ←<small>" +
       category +
       "</small></a>"
     );
   }).join("");
+  requestAnimationFrame(land);
   slides.hidden = grid || list.length === 1;
+  const thumbs = $("#thumbs");
+  thumbs.hidden = slides.hidden;
+  thumbs.replaceChildren();
+  if (!slides.hidden)
+    list.forEach(([slug, title, , , img], i) => {
+      const b = document.createElement("button");
+      b.setAttribute("aria-label", title);
+      b.setAttribute("aria-pressed", i === index);
+      b.style.backgroundImage = "url(art" + img + ".webp)";
+      b.onclick = () => {
+        if (index !== i) {
+          shift(i - index);
+          $("#thumbs").children[i].focus({ preventScroll: true });
+        }
+      };
+      thumbs.append(b);
+    });
   slides.firstElementChild.disabled = list.length === 2 && index === 0;
   slides.lastElementChild.disabled = list.length === 2 && index === 1;
   $("#slides output").textContent = index + 1 + " / " + list.length;
@@ -258,7 +280,7 @@ function shift(n) {
     for (const card of gallery.children)
       card.animate(
         [
-          { translate: -n * 85 + "%", opacity: 0.38 },
+          { translate: -Math.sign(n) * 85 + "%", opacity: 0.38 },
           { translate: "0%", opacity: 1 },
         ],
         { duration: 460, easing: "cubic-bezier(.22,1,.36,1)" },
@@ -301,36 +323,86 @@ $("#works").onkeydown = (e) => {
   if (e.key === "ArrowLeft") shift(1);
   if (e.key === "ArrowRight") shift(-1);
 };
+const brief = $("#brief"),
+  article = $("article");
+let source = null,
+  opened = null;
+document.addEventListener("click", (e) => {
+  const link = e.target.closest('a[href^="#work/"]');
+  if (link) source = link;
+  const order = e.target.closest("[data-order]");
+  if (!order) return;
+  const ref = opened ? "\n" + location.href : "";
+  article.hidden = true;
+  brief.hidden = false;
+  $("#return").hidden = !opened;
+  $("#brief output").textContent = "";
+  $("textarea").value =
+    "هلا حسن، حاب أحچي وياك عن «" +
+    order.dataset.order +
+    "». ممكن نناقش التفاصيل والتكلفة؟" +
+    ref +
+    "\nمشروعي: …\nالمنصّة وعدد التصاميم: …\nالموعد المطلوب: …";
+  modal.showModal();
+  modal.scrollTop = 0;
+  $("textarea").focus();
+});
+brief.onsubmit = async (e) => {
+  e.preventDefault();
+  try {
+    await navigator.clipboard.writeText($("textarea").value);
+    $("#brief output").textContent = "تم النسخ، افتح حساب حسن والصق الرسالة.";
+  } catch {
+    $("textarea").select();
+    $("#brief output").textContent = "الرسالة محدّدة، انسخها يدويًا.";
+  }
+};
+$("#return").onclick = () => route();
 function route() {
-  const n = projects.findIndex((p) => location.hash === "#work/" + p[0]);
-  if (n < 0) {
+  const project = projects.find((p) => location.hash === "#work/" + p[0]);
+  if (!project) {
     modal.close();
+    opened = null;
+    source = null;
     return;
   }
-  const [, title, category, desc, img] = projects[n];
-  $("article").innerHTML =
-    `<img src="art${img}.webp" alt=""><p>${category} · معاينة مولّدة</p><h2>${title}</h2><p>${desc}</p><button>العمل التالي ←</button> <a href="#works">ارجع للمعرض</a>`;
-  $("article button").onclick = () =>
-    location.replace("#work/" + projects[(n + 1) % projects.length][0]);
+  opened = project;
+  const [slug, title, category, desc, img] = project;
+  const pool = list.includes(project) ? list : projects;
+  const next = pool[(pool.indexOf(project) + 1) % pool.length];
+  brief.hidden = true;
+  article.hidden = false;
+  const goal = [
+    "إطلاق مشروب برتقال خيالي باسم فشّة، بلقطة توصل البرودة قبل قراءة النص.",
+    "تبسيط كتابة وصف الصور بمثال واضح للمبتدئين.",
+    "تحويل لحظة بداية المشروع إلى غلاف يلهم المصمّمين.",
+    "طرح سؤال عن الموضة من خلال التناقض بين زمنين.",
+  ][img];
+  const slogan = ["فَشّة", "وصف صورة؟", "فكرة تطير", "مو كل ترند"][img];
+  article.innerHTML = `<div class="case"><div class="poster"><img src="art${img}.webp" alt="${title}"><b>${slogan}</b></div>
+ <div><small>${category} · نموذج شخصي بصورة مولّدة</small><h2>${title}</h2><h3>المطلوب</h3><p>${goal}</p><h3>القرار البصري</h3><p>${desc}</p><button class="dark" data-order="${title}">أريد شغل بهالأسلوب ←</button></div></div>
+ <h3>تطبيق الفكرة على المنشور والستوري</h3>
+ <div class="variants"><div style="background-image:url(art${img}.webp)"><b>${slogan}</b></div><div style="background-image:url(art${img}.webp)"><b>${["بارد للآخر!", "ابدأ من الضوء", "أطلق فكرتك", "اختار أسلوبك"][img]}</b></div></div>
+ ${pool.length > 1 ? '<button id="another">العمل التالي ←</button>' : ""} <a href="#works">ارجع للمعرض</a>`;
+  if ($("#another"))
+    $("#another").onclick = () => location.replace("#work/" + next[0]);
   modal.showModal();
   modal.scrollTop = 0;
 }
 onhashchange = route;
-route();
-$("#close").onclick = () => {
+function closeWork() {
   modal.close();
-  history.replaceState(
-    null,
-    "",
-    location.pathname +
-      location.search +
-      (journey.getBoundingClientRect().top < 100 &&
-      journey.getBoundingClientRect().bottom > 100
-        ? "#journey"
-        : "#works"),
-  );
-};
-modal.oncancel = $("#close").onclick;
+  if (!opened) return;
+  const section = source?.closest("section") || $("#works");
+  history.replaceState(null, "", "#" + section.id);
+  if (!source?.isConnected) section.scrollIntoView({ behavior: "instant" });
+  else source.focus({ preventScroll: true });
+  opened = null;
+  source = null;
+}
+$("#close").onclick = closeWork;
+modal.oncancel = closeWork;
+route();
 const journey = $("#journey"),
   stage = $(".stage"),
   portal = $("#portal"),
@@ -367,53 +439,9 @@ const ease = (n) => clamp(n) ** 2 * (3 - 2 * clamp(n));
 const span = () => journey.offsetHeight - stage.offsetHeight;
 function go(n) {
   if (n === 4) {
-    const start = $(".print img").getBoundingClientRect();
     $("#filters button").click();
     if (grid) mode.click();
-    const cover = gallery.querySelector('a[href="#work/photo"] img');
-    cover.scrollIntoView({ block: "center", behavior: "instant" });
-    history.replaceState(null, "", "#works");
-    const end = cover.getBoundingClientRect();
-    if (!reduced.matches) {
-      const flying = cover.cloneNode();
-      Object.assign(flying.style, {
-        position: "fixed",
-        pointerEvents: "none",
-        zIndex: 4,
-        left: end.left + "px",
-        top: end.top + "px",
-        width: end.width + "px",
-        height: end.height + "px",
-        objectFit: "cover",
-        borderRadius: "22px",
-        transformOrigin: "top left",
-      });
-      document.body.append(flying);
-      cover.style.visibility = "hidden";
-      const motion = flying.animate(
-        [
-          {
-            transform:
-              "translate(" +
-              (start.left - end.left) +
-              "px," +
-              (start.top - end.top) +
-              "px) scale(" +
-              start.width / end.width +
-              "," +
-              start.height / end.height +
-              ")",
-          },
-          { transform: "none" },
-        ],
-        { duration: 680, easing: "cubic-bezier(.22,1,.36,1)" },
-      );
-      motion.finished.finally(() => {
-        flying.remove();
-        cover.style.visibility = "";
-      });
-    }
-    cover.parentElement.focus({ preventScroll: true });
+    $("#works").scrollIntoView();
     return;
   }
   if (reduced.matches || span() <= 0) {
@@ -460,7 +488,12 @@ function story(v) {
                 ? "ارجع للنظارة"
                 : "قارن الصورتين";
             if (n === 1) {
-              world.className = "idea" + i;
+              document.body.dataset.idea = i;
+              $("#choices")
+                .querySelectorAll("button")
+                .forEach((item, j) =>
+                  item.setAttribute("aria-pressed", i === j),
+                );
               $(".story p").textContent = [
                 "ضوء بنفسجي من الجانب يحدّد حواف الكاميرا.",
                 "ميل بسيط يعطي اللقطة إحساس الحركة.",
@@ -473,6 +506,10 @@ function story(v) {
                 : "فكّك التصميم";
           }),
       );
+    if (n === 1)
+      $("#choices")
+        .querySelectorAll("button")
+        [document.body.dataset.idea]?.click();
     if (!reduced.matches)
       $(".story").animate(
         [
@@ -503,13 +540,17 @@ function story(v) {
 }
 $("#prev").onclick = () => go(chapter - 1);
 $("#next").onclick = () => go(chapter + 1);
-$(".start").onclick = () => {
+$("#expand").onclick = $(".start").onclick = () => {
+  journey.classList.add("extended");
   story(0);
   journey.scrollIntoView();
 };
-document
-  .querySelectorAll('a[href="#journey"]')
-  .forEach((a) => a.addEventListener("click", () => story(0)));
+document.querySelectorAll('a[href="#journey"]').forEach((a) =>
+  a.addEventListener("click", () => {
+    journey.classList.add("extended");
+    story(0);
+  }),
+);
 world.onpointermove = (e) => {
   if (reduced.matches) return;
   const rect = world.getBoundingClientRect();
@@ -532,6 +573,37 @@ const load = new IntersectionObserver(
   { rootMargin: "500px" },
 );
 load.observe(journey);
+const flight = $(".print img").cloneNode();
+flight.id = "landing";
+flight.hidden = true;
+flight.alt = "";
+document.body.append(flight);
+function land() {
+  const end = gallery.querySelector('a[href="#work/photo"] img');
+  const start = $(".print img");
+  const y = stage.getBoundingClientRect().top;
+  if (!reduced.matches && y === $("header").offsetHeight && chapter === 0) {
+    portal.style.translate = "0 " + Math.max(0, 0.22 - position) * -80 + "px";
+  } else portal.style.translate = "";
+  const t = clamp(($("header").offsetHeight - y) / stage.offsetHeight);
+  const active =
+    end &&
+    !modal.open &&
+    !reduced.matches &&
+    chapter === 3 &&
+    t > 0 &&
+    t < 1 &&
+    span() > 0;
+  flight.hidden = !active;
+  start.style.visibility = active ? "hidden" : "";
+  if (end) end.style.visibility = active ? "hidden" : "";
+  if (!active) return;
+  const a = start.getBoundingClientRect(),
+    b = end.getBoundingClientRect();
+  flight.style.borderRadius = 14 + 8 * ease(t) + "px";
+  for (const k of ["top", "left", "width", "height"])
+    flight.style[k] = a[k] + (b[k] - a[k]) * ease(t) + "px";
+}
 function update() {
   if (!reduced.matches && scrollY < innerHeight * 1.5) {
     const v = clamp(scrollY / innerHeight);
@@ -549,6 +621,7 @@ function update() {
     story(
       4 * clamp(($("header").offsetHeight - rect.top) / Math.max(1, span())),
     );
+  land();
   const progress =
     scrollY / (document.documentElement.scrollHeight - innerHeight);
   $("#progress").style.transform = "scaleX(" + progress + ")";
