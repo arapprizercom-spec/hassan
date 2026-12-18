@@ -562,8 +562,7 @@ article p {
   color: black;
 }
 .strip,
-.rail,
-#lab {
+.rail {
   display: flex;
   align-items: center;
   gap: 2vw;
@@ -779,7 +778,6 @@ button:disabled {
   rotate: -25deg;
 }
 #choices button,
-#looks button,
 #filters button,
 #mode,
 .controls button,
@@ -795,7 +793,6 @@ article button {
   margin-top: 16px;
 }
 #choices button:hover,
-#looks button.selected,
 .controls button:hover,
 article button:hover {
   color: white;
@@ -833,64 +830,6 @@ article button:hover {
 }
 #gallery img {
   pointer-events: none;
-}
-#lab {
-  background: var(--sun);
-  justify-content: space-between;
-}
-#lab h2 {
-  margin-top: 20px;
-}
-#looks {
-  margin: 25px 0;
-}
-#note {
-  font-size: 16px;
-}
-.grade {
-  position: relative;
-  flex: none;
-  width: 42vw;
-  aspect-ratio: 1;
-  border-radius: 24px;
-  overflow: hidden;
-  direction: ltr;
-  --cut: 50%;
-}
-.grade img,
-.grade input {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.grade input {
-  margin: 0;
-  cursor: ew-resize;
-  opacity: 0;
-}
-.grade img:nth-child(2) {
-  clip-path: inset(0 0 0 var(--cut));
-}
-.grade div {
-  position: absolute;
-  left: var(--cut);
-  height: 100%;
-  width: 3px;
-  background: white;
-}
-.grade div:after {
-  content: "↔";
-  position: absolute;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  background: white;
-  border-radius: 50%;
-  padding: 14px;
-  font: 24px Arial;
-}
-.grade:focus-within {
-  outline: 3px solid;
 }
 details {
   max-width: min(42vw, 560px);
@@ -981,19 +920,11 @@ dialog[open] {
   #gallery:not(.grid) a {
     flex-basis: 76vw;
   }
-  #lab {
-    flex-direction: column;
-    gap: 28px;
-  }
-  .grade {
-    width: 90vw;
-  }
   details {
     max-width: 90vw;
     text-align: right;
   }
   #filters button,
-  #looks button,
   #choices button {
     padding: 9px;
     font-size: 13px;
@@ -1725,7 +1656,6 @@ body:has(dialog[open]) {
   padding: 0;
 }
 #services,
-#lab,
 #about,
 #contact {
   position: sticky;
@@ -1742,9 +1672,6 @@ body:has(dialog[open]) {
   display: flex;
   flex-direction: column;
   justify-content: center;
-}
-#lab {
-  background: var(--sun);
 }
 #about {
   background: #eae3fb;
@@ -1895,9 +1822,6 @@ body:has(dialog[open]) {
   #works #slides {
     gap: 30px;
   }
-  #lab {
-    justify-content: center;
-  }
   .faces {
     width: min(70vw, 380px);
     height: min(74vw, 400px);
@@ -1948,7 +1872,6 @@ body:has(dialog[open]) {
   }
   .showcase,
   #services,
-  #lab,
   #about {
     position: relative;
     top: auto !important;

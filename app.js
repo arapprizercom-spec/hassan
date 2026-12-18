@@ -629,7 +629,7 @@ $(".faces").onclick = (e) =>
   );
 function update() {
   syncDeck();
-  for (const panel of document.querySelectorAll("#services,#lab,#about")) {
+  for (const panel of document.querySelectorAll("#services,#about")) {
     const y = panel.nextElementSibling.getBoundingClientRect().top;
     panel.style.setProperty(
       "--under",
@@ -678,31 +678,6 @@ story(0);
 onscroll = update;
 onresize = resize;
 resize();
-const looks = [
-  [
-    "contrast(1.35) saturate(.7) hue-rotate(-24deg)",
-    "ظلال عميقة وألوان أبرد تبرز قطرات الماء.",
-  ],
-  [
-    "sepia(.54) contrast(.85) brightness(1.12)",
-    "درجات دافئة وتباين أخف مثل صور الفيلم.",
-  ],
-  ["grayscale(1) contrast(1.2)", "اختفاء اللون يوجّه العين للضوء والملمس."],
-];
-$("#looks")
-  .querySelectorAll("button")
-  .forEach(
-    (b, i) =>
-      (b.onclick = () => {
-        $("#looks .selected")?.classList.remove("selected");
-        b.classList.add("selected");
-        $(".grade img:nth-child(2)").style.filter = looks[i][0];
-        $("#note").textContent = looks[i][1];
-      }),
-  );
-$("#looks button").click();
-$(".grade input").oninput = (e) =>
-  $(".grade").style.setProperty("--cut", e.target.value + "%");
 const reveal = new IntersectionObserver((entries) =>
   entries.forEach(({ target, isIntersecting }) => {
     if (!isIntersecting) return;
@@ -718,5 +693,5 @@ const reveal = new IntersectionObserver((entries) =>
   }),
 );
 document
-  .querySelectorAll("#works h2,#lab>div,#about>div")
+  .querySelectorAll("#works h2,#about>div")
   .forEach((el) => reveal.observe(el));
