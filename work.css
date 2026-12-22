@@ -1,6 +1,6 @@
 @font-face {
   font-family: Alex;
-  src: url(font.woff2);
+  src: url(/font.woff2);
   font-weight: 100 900;
   font-display: swap;
 }
@@ -91,7 +91,7 @@ header:before {
 }
 .item {
   aspect-ratio: 1;
-  background: url(collection.webp) no-repeat;
+  background: url(/collection.webp) no-repeat;
   background-size: 400% 200%;
   filter: drop-shadow(0 25px 24px #210b042e);
   width: min(51vw, 55svh);

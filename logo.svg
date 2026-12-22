@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="شعار حسن من زاويتين">
+  <title>حسن من زاويتين</title>
+  <circle cx="256" cy="256" r="256" fill="#ffc400"/>
+  <g transform="translate(48,166) scale(6.5)">
+    <path fill="#141511" d="M0 4Q13 0 28 4Q32 6 36 4Q50 0 64 4L63 10C60 11 63 25 53 26H43Q35 26 34 13Q32 10 30 13Q28 26 19 26H11C1 26 5 11 1 10Z"/>
+    <path stroke="#fcf9f3" stroke-width="2.8" stroke-linecap="round" d="M48 8l-6 10M54 8l-4 7"/>
+  </g>
+</svg>

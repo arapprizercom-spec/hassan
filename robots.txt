@@ -1,5 +1,28 @@
+# robots.txt for https://js.msbx.me/
 User-agent: *
 Allow: /
-Disallow: /UX-REVIEW.md
 Disallow: /work.html
+
+# AI Search / GEO crawlers explicitly allowed
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
 Sitemap: https://js.msbx.me/sitemap.xml

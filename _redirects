@@ -1,0 +1,12 @@
+# Clean project route redirects (Netlify / Cloudflare Pages format)
+/work.html  project=photo      /project/photo/      301!
+/work.html  project=product    /project/product/    301!
+/work.html  project=trends     /project/trends/     301!
+/work.html  project=social     /project/social/     301!
+/work.html  project=stride     /project/stride/     301!
+/work.html  project=pistachio  /project/pistachio/  301!
+/work.html  project=sound      /project/sound/      301!
+/work.html  project=amber      /project/amber/      301!
+/work                          /#works              301
+/project                       /#works              301
+/project/                      /#works              301

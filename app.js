@@ -234,7 +234,7 @@ function render() {
   ]) {
     const a = document.createElement("a");
     const [color, word, caption] = labels[img];
-    a.href = "work.html?project=" + slug;
+    a.href = "/project/" + slug + "/";
     a.ariaLabel = title;
     a.style.setProperty("--paper-tone", color);
     a.innerHTML = `<div class="meta"><span>0${projects.findIndex((p) => p[0] === slug) + 1}</span><span>${category}</span></div>
@@ -251,7 +251,7 @@ function render() {
   links.innerHTML = list
     .map(
       ([slug, title]) =>
-        '<a href="work.html?project=' + slug + '">' + title + "</a>",
+        '<a href="/project/' + slug + '/">' + title + "</a>",
     )
     .join("");
   gallery.append(links);
@@ -364,9 +364,14 @@ for (const name of new Set(["الكل", ...projects.map((p) => p[2])])) {
 $("#filters button").click();
 const brief = $("#brief");
 document.addEventListener("click", (e) => {
-  const link = e.target.closest('a[href^="work.html?project="]');
+  const link = e.target.closest('a[href^="/project/"], a[href^="work.html?project="]');
   if (link && normalClick(e)) {
-    const project = projects.find((p) => link.href.endsWith("=" + p[0]));
+    const project = projects.find(
+      (p) =>
+        link.href.endsWith("/project/" + p[0] + "/") ||
+        link.href.endsWith("=" + p[0]),
+    );
+    if (!project) return;
     history.replaceState(
       {
         ...history.state,
@@ -408,7 +413,7 @@ brief.onsubmit = async (e) => {
 };
 $("#close").onclick = () => modal.close();
 const legacy = projects.find((p) => location.hash === "#work/" + p[0]);
-if (legacy) location.replace("work.html?project=" + legacy[0]);
+if (legacy) location.replace("/project/" + legacy[0] + "/");
 addEventListener("pageshow", () => {
   const deck = history.state?.deck;
   if (!deck) return;
@@ -446,7 +451,7 @@ const chapters = [
   [
     "المنشور",
     "صار الغلاف جاهز. راجع حجم العنوان وشكل الصورة مثل ما راح تشوفها على الموبايل.",
-    '<a class="pill" href="work.html?project=photo">افتح الغلاف ←</a>',
+    '<a class="pill" href="/project/photo/">افتح الغلاف ←</a>',
   ],
 ];
 let chapter = -1,

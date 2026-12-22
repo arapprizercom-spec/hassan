@@ -1,14 +1,142 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-<url><loc>https://js.msbx.me/</loc><priority>1.0</priority><image:image><image:loc>https://js.msbx.me/portrait.webp</image:loc><image:title>حسن من زاويتين</image:title></image:image></url>
-<url><loc>https://js.msbx.me/#works</loc><priority>0.8</priority></url>
-<url><loc>https://js.msbx.me/#services</loc><priority>0.8</priority></url>
-<url><loc>https://js.msbx.me/project/photo/</loc><priority>0.7</priority><image:image><image:loc>https://js.msbx.me/art0.webp</image:loc><image:title>وصف صورة</image:title></image:image></url>
-<url><loc>https://js.msbx.me/project/product/</loc><priority>0.7</priority><image:image><image:loc>https://js.msbx.me/art1.webp</image:loc><image:title>دفعة انتعاش</image:title></image:image></url>
-<url><loc>https://js.msbx.me/project/trends/</loc><priority>0.7</priority><image:image><image:loc>https://js.msbx.me/art2.webp</image:loc><image:title>ترند التصميم</image:title></image:image></url>
-<url><loc>https://js.msbx.me/project/social/</loc><priority>0.7</priority><image:image><image:loc>https://js.msbx.me/art3.webp</image:loc><image:title>تصاميم اجتماعية</image:title></image:image></url>
-<url><loc>https://js.msbx.me/project/stride/</loc><priority>0.7</priority><image:image><image:loc>https://js.msbx.me/art4.webp</image:loc><image:title>خطوة أسرع</image:title></image:image></url>
-<url><loc>https://js.msbx.me/project/pistachio/</loc><priority>0.7</priority><image:image><image:loc>https://js.msbx.me/art5.webp</image:loc><image:title>فستق يذوب</image:title></image:image></url>
-<url><loc>https://js.msbx.me/project/sound/</loc><priority>0.7</priority><image:image><image:loc>https://js.msbx.me/art6.webp</image:loc><image:title>نبض المعدن</image:title></image:image></url>
-<url><loc>https://js.msbx.me/project/amber/</loc><priority>0.7</priority><image:image><image:loc>https://js.msbx.me/art7.webp</image:loc><image:title>ظل العنبر</image:title></image:image></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://js.msbx.me/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://js.msbx.me/og-image.jpg</image:loc>
+      <image:title>حسن من زاويتين — مصمّم وصانع محتوى</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://js.msbx.me/portrait.webp</image:loc>
+      <image:title>حسن من زاويتين</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://js.msbx.me/logo.png</image:loc>
+      <image:title>شعار حسن من زاويتين</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://js.msbx.me/project/photo/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://js.msbx.me/art1.webp</image:loc>
+      <image:title>كيف تكتب وصف صورة؟</image:title>
+      <image:caption>كيف تتحوّل الكلمات إلى لقطة؟</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://js.msbx.me/og-photo.jpg</image:loc>
+      <image:title>كيف تكتب وصف صورة؟ | حسن من زاويتين</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://js.msbx.me/project/product/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://js.msbx.me/art0.webp</image:loc>
+      <image:title>دفعة انتعاش</image:title>
+      <image:caption>إعلان مشروب بلون البرتقال ورذاذ الماء.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://js.msbx.me/og-product.jpg</image:loc>
+      <image:title>دفعة انتعاش | حسن من زاويتين</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://js.msbx.me/project/trends/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://js.msbx.me/art3.webp</image:loc>
+      <image:title>مو كل ترند لازم تستخدمه</image:title>
+      <image:caption>تمثال كلاسيكي بتفصيلة معاصرة.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://js.msbx.me/og-trends.jpg</image:loc>
+      <image:title>مو كل ترند لازم تستخدمه | حسن من زاويتين</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://js.msbx.me/project/social/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://js.msbx.me/art2.webp</image:loc>
+      <image:title>تصاميم السوشيال ميديا</image:title>
+      <image:caption>انطلاقة فكرة على شكل صاروخ.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://js.msbx.me/og-social.jpg</image:loc>
+      <image:title>تصاميم السوشيال ميديا | حسن من زاويتين</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://js.msbx.me/project/stride/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://js.msbx.me/art4.webp</image:loc>
+      <image:title>خطوة أسرع</image:title>
+      <image:caption>حملة رياضية تستكشف الخفّة والحركة.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://js.msbx.me/og-stride.jpg</image:loc>
+      <image:title>خطوة أسرع | حسن من زاويتين</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://js.msbx.me/project/pistachio/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://js.msbx.me/art5.webp</image:loc>
+      <image:title>فستق يذوب</image:title>
+      <image:caption>لون الفستق وملمس الصيف.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://js.msbx.me/og-pistachio.jpg</image:loc>
+      <image:title>فستق يذوب | حسن من زاويتين</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://js.msbx.me/project/sound/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://js.msbx.me/art6.webp</image:loc>
+      <image:title>نبض المعدن</image:title>
+      <image:caption>تجربة في انعكاس المعدن وإيقاع الصوت.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://js.msbx.me/og-sound.jpg</image:loc>
+      <image:title>نبض المعدن | حسن من زاويتين</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://js.msbx.me/project/amber/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://js.msbx.me/art7.webp</image:loc>
+      <image:title>ظلّ العنبر</image:title>
+      <image:caption>عطر دافئ بين الضوء وظلّ النخيل.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://js.msbx.me/og-amber.jpg</image:loc>
+      <image:title>ظلّ العنبر | حسن من زاويتين</image:title>
+    </image:image>
+  </url>
 </urlset>

@@ -1,21 +1,26 @@
 const $ = (s) => document.querySelector(s);
-const key = new URLSearchParams(location.search).get("project");
+const pathMatch = location.pathname.match(/\/project\/([^/]+)\/?/);
+const key =
+  (pathMatch && pathMatch[1]) ||
+  new URLSearchParams(location.search).get("project");
 const project = projects.find((p) => p[0] === key) || projects[0];
 const [slug, title, category, desc, img] = project;
 const [tone, word, caption] = labels[img];
 const index = projects.indexOf(project);
+const canonicalUrl = "https://js.msbx.me/project/" + slug + "/";
+const ogImageUrl = "https://js.msbx.me/og-" + slug + ".jpg";
 document.title = title + " | حسن من زاويتين";
 const description = goals[img] + " " + desc;
 for (const [k, v] of Object.entries({
   description,
   "og:title": document.title,
   "og:description": description,
-  "og:url": "https://js.msbx.me/project/" + slug + "/",
-  "og:image": "https://js.msbx.me/art" + img + ".webp",
+  "og:url": canonicalUrl,
+  "og:image": ogImageUrl,
   "twitter:card": "summary_large_image",
   "twitter:title": document.title,
   "twitter:description": description,
-  "twitter:image": "https://js.msbx.me/art" + img + ".webp",
+  "twitter:image": ogImageUrl,
 })) {
   let m = document.head.querySelector(
     'meta[name="' + k + '"],meta[property="' + k + '"]',
@@ -27,29 +32,36 @@ for (const [k, v] of Object.entries({
   }
   m.content = v;
 }
-let c = document.createElement("link");
-c.rel = "canonical";
-c.href = "https://js.msbx.me/project/" + slug + "/";
-document.head.append(c);
-let ld = document.createElement("script");
-ld.type = "application/ld+json";
-ld.textContent = JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "CreativeWork",
-  name: title,
-  description: description,
-  image: "https://js.msbx.me/art" + img + ".webp",
-  url: c.href,
-  inLanguage: "ar",
-  creator: { "@type": "Person", name: "حسن", url: "https://js.msbx.me/" },
-});
-document.head.append(ld);
+let c = document.head.querySelector('link[rel="canonical"]');
+if (!c) {
+  c = document.createElement("link");
+  c.rel = "canonical";
+  document.head.append(c);
+}
+c.href = canonicalUrl;
+if (!document.head.querySelector('script[type="application/ld+json"]')) {
+  const ld = document.createElement("script");
+  ld.type = "application/ld+json";
+  ld.textContent = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: title,
+    description: description,
+    image: "https://js.msbx.me/art" + img + ".webp",
+    url: canonicalUrl,
+    inLanguage: "ar",
+    creator: {
+      "@type": "Person",
+      "@id": "https://js.msbx.me/#person",
+      name: "حسن",
+      url: "https://js.msbx.me/",
+    },
+  });
+  document.head.append(ld);
+}
 if (location.pathname === "/work.html") {
   history.replaceState(null, "", "/project/" + slug + "/");
 }
-
-if (location.pathname === "/work.html")
-  history.replaceState(null, "", "/project/" + slug + "/");
 document.body.style.setProperty("--tone", tone);
 function sprite(el, i) {
   el.style.backgroundPosition =
@@ -62,7 +74,7 @@ $(".heading small").textContent = category + "　/　مشروع شخصي بصو�
 $("h1").textContent = title;
 for (const el of document.images) {
   el.decoding = "async";
-  el.src = "art" + img + ".webp";
+  el.src = "/art" + img + ".webp";
   el.alt = caption;
 }
 $(".reveal strong").textContent = titles[img];
@@ -138,9 +150,9 @@ $("input").addEventListener(
 $("textarea").value =
   "هلا حسن، عجبني أسلوب «" +
   title +
-  "»\\n" +
-  location.href.split("#")[0] +
-  "\\nمشروعي: …\\nالمنصّة وعدد التصاميم: …\\nالموعد المطلوب: …";
+  "»\n" +
+  canonicalUrl +
+  "\nمشروعي: …\nالمنصّة وعدد التصاميم: …\nالموعد المطلوب: …";
 $("#copy").onclick = async () => {
   try {
     await navigator.clipboard.writeText($("textarea").value);
@@ -151,7 +163,7 @@ $("#copy").onclick = async () => {
   }
 };
 const next = projects[(index + 1) % projects.length];
-$("#next").href = "work.html?project=" + next[0];
+$("#next").href = "/project/" + next[0] + "/";
 $("#next").style.background = labels[next[4]][0];
 $("#next h2").textContent = next[1] + " ←";
 sprite($("#next .item"), next[4]);
